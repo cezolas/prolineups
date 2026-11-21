@@ -1205,3 +1205,11 @@ thead th[aria-sort="ascending"]::after { content: " ▲"; }
 .gw-save { margin: 12px 0 4px; }
 .gw-rules { margin: 12px 0; }
 .gw-rules summary { cursor: pointer; }
+
+/* "show 10 more" lists (menu players, home players) */
+[data-more-item][hidden], .more-btn[hidden] { display: none !important; }
+.more-btn { cursor: pointer; font: inherit; color: var(--accent); }
+button.chip.more-btn { background: transparent; border-style: dashed; }
+.side .side-more { display: block; width: calc(100% - 20px); margin: 4px 10px; padding: 6px 10px; text-align: left; background: none;
+  border: 1px dashed var(--side-line, var(--line)); border-radius: 6px; font-size: 13px; }
+.side .side-more:hover { border-color: var(--accent); }
