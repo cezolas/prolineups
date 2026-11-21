@@ -96,20 +96,9 @@
       <button type="button" class="side-collapse" id="sideCollapse" aria-controls="side">« Collapse menu</button>
     </nav>
     <script>
-      /* sections start collapsed; on a computer the ones opened here are remembered and the one holding this page opens.
-         Maps always starts collapsed, and on phones every section does (user's choice, 2026-11-21) */
-      (function () {
-        var o = [], desk = matchMedia("(min-width: 961px)").matches;
-        try { o = JSON.parse(localStorage.getItem("navOpen") || "[]"); } catch (e) {}
-        document.querySelectorAll(".nav-g").forEach(function (d) {
-          if (desk && d.dataset.k !== "maps" && (o.indexOf(d.dataset.k) >= 0 || d.querySelector("[aria-current]"))) d.open = true;
-          d.addEventListener("toggle", function () {
-            if (!desk) return;
-            var s = []; document.querySelectorAll(".nav-g").forEach(function (x) { if (x.open && x.dataset.k !== "maps") s.push(x.dataset.k); });
-            try { localStorage.setItem("navOpen", JSON.stringify(s)); } catch (e) {}
-          });
-        });
-      })();
+      /* every section always starts collapsed, on computers and phones (user's choice, 2026-11-21: Maps, then phones,
+         then Premium kept reopening from the remembered state); clear what older versions saved */
+      try { localStorage.removeItem("navOpen"); } catch (e) {}
     </script>
   </aside>
   <div class="scrim" id="scrim" hidden></div>
@@ -131,12 +120,12 @@
       <div class="muted small">seen 3 times · round won 67% ·
 Spirit (2), FUT (1)</div>
       <div class="muted small">In: <span class="mref">MOUZ vs FUT <b>16–14</b> · map 2</span>; <span class="mref">FURIA vs Spirit <b>13–8</b> · map 3</span>; <span class="mref">G2 vs Spirit <b>13–9</b> · map 1</span></div>
-      <div class="exec-acts"><a class="small" href="/en/mirage/executes/t-7ffd65/">Kit for your team (who throws what) →</a> <span class="save-exe"><button class="btn small" type="button" data-save-exe='{"f": [{"map": "Mirage", "name": "Smoke Stairs (from T Spawn)", "side": "T", "type": "smoke", "url": "/en/mirage/smoke-stairs-from-t-spawn-t/"}, {"map": "Mirage", "name": "Smoke A Site (from T Spawn)", "side": "T", "type": "smoke", "url": "/en/mirage/smoke-a-site-from-t-spawn-t/"}, {"map": "Mirage", "name": "Molotov A Site (from Palace Alley)", "side": "T", "type": "molotov", "url": "/en/mirage/molotov-a-site-from-palace-alley-t/"}, {"map": "Mirage", "name": "Molotov A Site (from Palace)", "side": "T", "type": "molotov", "url": "/en/mirage/molotov-a-site-from-palace-t/"}, {"map": "Mirage", "name": "Flash A Site (from Palace)", "side": "T", "type": "flash", "url": "/en/mirage/flash-a-site-from-palace-t/"}], "id": "pro-mirage-t-7ffd65", "m": "mirage", "n": "Execute A Site + Stairs (Spirit)", "p": [["smoke-stairs-from-t-spawn-t", 1, 0], ["smoke-a-site-from-t-spawn-t", 2, 2.9], ["molotov-a-site-from-palace-alley-t", 3, 2.9], ["molotov-a-site-from-palace-t", 4, 7.1], ["flash-a-site-from-palace-t", 5, 8.3]], "s": "T"}' data-on="✓ In My tactics" data-off="★ Save to My tactics">★ Save to My tactics</button>
+      <div class="exec-acts"><a class="small" href="/en/mirage/executes/t-7ffd65/">Kit for your team (who throws what) →</a> <span class="save-exe"><button class="btn small" type="button" data-save-exe='{"f": [{"map": "Mirage", "name": "Smoke Stairs (from T Spawn)", "side": "T", "type": "smoke", "url": "/en/mirage/smoke-stairs-from-t-spawn-t/"}, {"map": "Mirage", "name": "Molotov A Site (from Palace Alley)", "side": "T", "type": "molotov", "url": "/en/mirage/molotov-a-site-from-palace-alley-t/"}, {"map": "Mirage", "name": "Smoke A Site (from T Spawn)", "side": "T", "type": "smoke", "url": "/en/mirage/smoke-a-site-from-t-spawn-t/"}, {"map": "Mirage", "name": "Molotov A Site (from Palace)", "side": "T", "type": "molotov", "url": "/en/mirage/molotov-a-site-from-palace-t/"}, {"map": "Mirage", "name": "Flash A Site (from Palace)", "side": "T", "type": "flash", "url": "/en/mirage/flash-a-site-from-palace-t/"}], "id": "pro-mirage-t-7ffd65", "m": "mirage", "n": "Execute A Site + Stairs (Spirit)", "p": [["smoke-stairs-from-t-spawn-t", 1, 0], ["molotov-a-site-from-palace-alley-t", 2, 2.9], ["smoke-a-site-from-t-spawn-t", 3, 2.9], ["molotov-a-site-from-palace-t", 4, 7.1], ["flash-a-site-from-palace-t", 5, 8.3]], "s": "T"}' data-on="✓ In My tactics" data-off="★ Save to My tactics">★ Save to My tactics</button>
 <a class="small" href="/en/my-tactics/?open=pro-mirage-t-7ffd65" hidden>Open in My tactics →</a></span></div>
       <ol class="exec-parts">
         <li><span class="exec-t">+0.0s</span><span class="badge type-smoke">Smoke</span><a href="/en/mirage/smoke-stairs-from-t-spawn-t/">Smoke Stairs (from T Spawn)</a></li>
-        <li><span class="exec-t">+2.9s</span><span class="badge type-smoke">Smoke</span><a href="/en/mirage/smoke-a-site-from-t-spawn-t/">Smoke A Site (from T Spawn)</a></li>
         <li><span class="exec-t">+2.9s</span><span class="badge type-molotov">Molotov</span><a href="/en/mirage/molotov-a-site-from-palace-alley-t/">Molotov A Site (from Palace Alley)</a></li>
+        <li><span class="exec-t">+2.9s</span><span class="badge type-smoke">Smoke</span><a href="/en/mirage/smoke-a-site-from-t-spawn-t/">Smoke A Site (from T Spawn)</a></li>
         <li><span class="exec-t">+7.1s</span><span class="badge type-molotov">Molotov</span><a href="/en/mirage/molotov-a-site-from-palace-t/">Molotov A Site (from Palace)</a></li>
         <li><span class="exec-t">+8.3s</span><span class="badge type-flash">Flash</span><a href="/en/mirage/flash-a-site-from-palace-t/">Flash A Site (from Palace)</a></li>
       </ol>

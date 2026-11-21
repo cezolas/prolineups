@@ -96,20 +96,9 @@
       <button type="button" class="side-collapse" id="sideCollapse" aria-controls="side">« Recolher menu</button>
     </nav>
     <script>
-      /* sections start collapsed; on a computer the ones opened here are remembered and the one holding this page opens.
-         Maps always starts collapsed, and on phones every section does (user's choice, 2026-11-21) */
-      (function () {
-        var o = [], desk = matchMedia("(min-width: 961px)").matches;
-        try { o = JSON.parse(localStorage.getItem("navOpen") || "[]"); } catch (e) {}
-        document.querySelectorAll(".nav-g").forEach(function (d) {
-          if (desk && d.dataset.k !== "maps" && (o.indexOf(d.dataset.k) >= 0 || d.querySelector("[aria-current]"))) d.open = true;
-          d.addEventListener("toggle", function () {
-            if (!desk) return;
-            var s = []; document.querySelectorAll(".nav-g").forEach(function (x) { if (x.open && x.dataset.k !== "maps") s.push(x.dataset.k); });
-            try { localStorage.setItem("navOpen", JSON.stringify(s)); } catch (e) {}
-          });
-        });
-      })();
+      /* every section always starts collapsed, on computers and phones (user's choice, 2026-11-21: Maps, then phones,
+         then Premium kept reopening from the remembered state); clear what older versions saved */
+      try { localStorage.removeItem("navOpen"); } catch (e) {}
     </script>
   </aside>
   <div class="scrim" id="scrim" hidden></div>
@@ -1559,8 +1548,8 @@ Spirit (2), FUT (1)</div>
       <a class="small" href="/pt/mirage/execucoes/t-7ffd65/">Kit para o seu time (quem joga cada granada) →</a>
       <ol class="exec-parts">
         <li><span class="exec-t">+0.0s</span><span class="badge type-smoke">Smoke</span><a href="/pt/mirage/smoke-stairs-from-t-spawn-t/">Smoke Cabecinha (de Base TR)</a></li>
-        <li><span class="exec-t">+2.9s</span><span class="badge type-smoke">Smoke</span><a href="/pt/mirage/smoke-a-site-from-t-spawn-t/">Smoke Bomb A (de Base TR)</a></li>
         <li><span class="exec-t">+2.9s</span><span class="badge type-molotov">Molotov</span><a href="/pt/mirage/molotov-a-site-from-palace-alley-t/">Molotov Bomb A (de Entrada da Caverna)</a></li>
+        <li><span class="exec-t">+2.9s</span><span class="badge type-smoke">Smoke</span><a href="/pt/mirage/smoke-a-site-from-t-spawn-t/">Smoke Bomb A (de Base TR)</a></li>
         <li><span class="exec-t">+7.1s</span><span class="badge type-molotov">Molotov</span><a href="/pt/mirage/molotov-a-site-from-palace-t/">Molotov Bomb A (de Palacio)</a></li>
         <li><span class="exec-t">+8.3s</span><span class="badge type-flash">Flash</span><a href="/pt/mirage/flash-a-site-from-palace-t/">Flash Bomb A (de Palacio)</a></li>
       </ol>

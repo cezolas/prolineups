@@ -96,20 +96,9 @@
       <button type="button" class="side-collapse" id="sideCollapse" aria-controls="side">« Recolher menu</button>
     </nav>
     <script>
-      /* sections start collapsed; on a computer the ones opened here are remembered and the one holding this page opens.
-         Maps always starts collapsed, and on phones every section does (user's choice, 2026-11-21) */
-      (function () {
-        var o = [], desk = matchMedia("(min-width: 961px)").matches;
-        try { o = JSON.parse(localStorage.getItem("navOpen") || "[]"); } catch (e) {}
-        document.querySelectorAll(".nav-g").forEach(function (d) {
-          if (desk && d.dataset.k !== "maps" && (o.indexOf(d.dataset.k) >= 0 || d.querySelector("[aria-current]"))) d.open = true;
-          d.addEventListener("toggle", function () {
-            if (!desk) return;
-            var s = []; document.querySelectorAll(".nav-g").forEach(function (x) { if (x.open && x.dataset.k !== "maps") s.push(x.dataset.k); });
-            try { localStorage.setItem("navOpen", JSON.stringify(s)); } catch (e) {}
-          });
-        });
-      })();
+      /* every section always starts collapsed, on computers and phones (user's choice, 2026-11-21: Maps, then phones,
+         then Premium kept reopening from the remembered state); clear what older versions saved */
+      try { localStorage.removeItem("navOpen"); } catch (e) {}
     </script>
   </aside>
   <div class="scrim" id="scrim" hidden></div>
