@@ -28,7 +28,7 @@
 <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
   if (localStorage.getItem("sideOff") && matchMedia("(min-width: 961px)").matches) document.documentElement.classList.add("side-off"); } catch (e) {}</script>
 <link rel="icon" href="/static/favicon.svg?v=714ec3503f" type="image/svg+xml">
-<link rel="stylesheet" href="/static/style.css?v=9a6d4b53fd">
+<link rel="stylesheet" href="/static/style.css?v=d54ef0feb2">
 <script>window.I18N = {"copied": "Copied!", "dec": ".", "kinds": {"jogador": "player", "lineup": "lineup", "mapa": "map", "time": "team", "torneio": "tournament"}, "lineup_1": "lineup", "lineup_n": "lineups", "no_results": "Nothing found.", "open": "Open", "plant_after": "plant +{s}s", "plant_in": "plant in {s}s", "report_fail": "Couldn\u0027t send it right now, try again later.", "report_limit": "You\u0027ve already sent several reports today.", "report_thanks": "Thanks! We\u0027ll take a look.", "throws_in": "throws in {s}s", "v_back": "Back 2 seconds", "v_frame_back": "Previous frame", "v_frame_fwd": "Next frame", "v_fwd": "Forward 2 seconds", "v_play": "Play / pause"}; window.LANG = "en";</script>
 </head>
 <body class="">
@@ -117,22 +117,13 @@
     <div class="mt-gal-head">
       <h2 id="mtGalH">Grenade gallery</h2>
       <div class="mt-types" id="mtTypes" role="group" aria-label="Type"></div>
+      <label class="mt-add"><span class="sr-only">+ Add a grenade from this map…</span>
+        <select id="mtAdd"><option value="">+ Add a grenade from this map…</option></select></label>
     </div>
     <div id="mtGal"></div>
     <p class="muted" id="mtEmpty" hidden>No saved grenades on this map and side. Open a grenade and click ☆ Save to My tactics, or pick one below.</p>
-    <label class="mt-add"><span class="sr-only">+ Add a grenade from this map…</span>
-      <select id="mtAdd"><option value="">+ Add a grenade from this map…</option></select></label>
   </section>
   <div class="mt-grid">
-    <div class="mt-radar">
-      <svg viewBox="0 0 1024 1024" id="mtSvg" aria-label="Execute radar">
-        <image id="mtImg" x="0" y="0" width="1024" height="1024" href=""></image>
-        <g id="mtLines"></g><g id="mtDots"></g>
-      </svg>
-      <div class="mm-video" id="mtVideo" hidden><video playsinline muted loop controls preload="none"></video>
-        <button type="button" class="mm-vclose" id="mtVclose" aria-label="Close">✕</button></div>
-      <p class="muted small">The small dots are your saved grenades: click one to add it to the execute. Click a number to watch the video.</p>
-    </div>
     <div class="mt-col">
       <section class="mt-box">
         <h2>My execute</h2>
@@ -177,7 +168,7 @@
 <script src="/static/accounts.js?v=f84db4c60f" defer></script>
 <script src="/static/video.js?v=58a69c88b1" defer></script>
 <script src="/static/react.js?v=ba1c25c1ad" defer></script>
-<script src="/static/mytactics.js?v=c9b089153e" defer></script><script>
+<script src="/static/mytactics.js?v=e395fc98e0" defer></script><script>
 /* "show 10 more": reveals the next 10 hidden [data-more-item] siblings of the button; hides itself when none are left.
    The page's own entry (e.g. this player in the menu) is never hidden */
 document.querySelectorAll("[data-more-item][aria-current]").forEach(function (a) { a.hidden = false; });

@@ -60,7 +60,7 @@
     if (!DATA) return;
     M = DATA.maps.find((m) => m.slug === st.map);
     byId = Object.fromEntries(M.lineups.map((l) => [l.id, l]));
-    $("mtImg").setAttribute("href", M.img);
+    if ($("mtImg")) $("mtImg").setAttribute("href", M.img);
     closeVideo(); stopCards();
     // map chips: count of saved grenades per map
     const n = {}; favs().forEach((f) => { const k = mapOf(f.url); n[k] = (n[k] || 0) + 1; });
@@ -184,6 +184,7 @@
   function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
   function drawRadar(mine, d) {
     const lines = $("mtLines"), dots = $("mtDots");
+    if (!lines || !dots) return;
     lines.textContent = ""; dots.textContent = "";
     const inExe = new Map(d.parts.map((p, i) => [p.id, i]));
     for (const l of mine) {
@@ -214,8 +215,8 @@
     if (window.PNcaps) window.PNcaps(v, l.vc || []);
     v.play().catch(() => {});
   }
-  function closeVideo() { const box = $("mtVideo"), v = box.querySelector("video"); if (!box.hidden) { v.pause(); v.removeAttribute("src"); v.load(); box.hidden = true; } }
-  $("mtVclose").addEventListener("click", closeVideo);
+  function closeVideo() { const box = $("mtVideo"); if (!box) return; const v = box.querySelector("video"); if (!box.hidden) { v.pause(); v.removeAttribute("src"); v.load(); box.hidden = true; } }
+  if ($("mtVclose")) $("mtVclose").addEventListener("click", closeVideo);
 
   // ------------------------------------------------------------------ actions
   function toggle(id) {

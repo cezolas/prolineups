@@ -1246,7 +1246,10 @@ button.chip.more-btn { background: transparent; border-style: dashed; }
 .mt-card-act .mt-tog { flex: 1; }
 .mt-pick { padding: 10px 12px; border-radius: 10px; background: var(--panel2); margin: 6px 0 0; }
 .mt-pick[hidden], .mt-actions[hidden], #mtExe[hidden], #mtName[hidden], #mtExeLead[hidden] { display: none; }
-.mt-add { display: block; max-width: 520px; }
+.mt-gal-head .mt-add { margin-left: auto; width: min(100%, 360px); }
+.mt-gal-head .mt-add select { margin-top: 0; }
+.mt-grid { grid-template-columns: 1fr; }
+.mt-col { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; }
 @media (max-width: 600px) {
   .mt-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .mt-card .card-body { padding: 6px 8px 8px; }
