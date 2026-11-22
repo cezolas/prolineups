@@ -28,7 +28,7 @@
 <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
   if (localStorage.getItem("sideOff") && matchMedia("(min-width: 961px)").matches) document.documentElement.classList.add("side-off"); } catch (e) {}</script>
 <link rel="icon" href="/static/favicon.svg?v=714ec3503f" type="image/svg+xml">
-<link rel="stylesheet" href="/static/style.css?v=a0796280d5">
+<link rel="stylesheet" href="/static/style.css?v=9a6d4b53fd">
 <script>window.I18N = {"copied": "Copiado!", "dec": ",", "kinds": {"jogador": "jogador", "lineup": "lineup", "mapa": "mapa", "time": "time", "torneio": "torneio"}, "lineup_1": "lineup", "lineup_n": "lineups", "no_results": "Nada encontrado.", "open": "Abrir", "plant_after": "plant +{s}s", "plant_in": "plant em {s}s", "report_fail": "N\u00e3o deu para enviar agora, tente mais tarde.", "report_limit": "Voc\u00ea j\u00e1 enviou v\u00e1rios reports hoje.", "report_thanks": "Obrigado! Vamos revisar.", "throws_in": "lan\u00e7a em {s}s", "v_back": "Voltar 2 segundos", "v_frame_back": "Quadro anterior", "v_frame_fwd": "Pr\u00f3ximo quadro", "v_fwd": "Avan\u00e7ar 2 segundos", "v_play": "Reproduzir / pausar"}; window.LANG = "pt";</script>
 </head>
 <body class="">
@@ -106,13 +106,23 @@
 <a class="back-btn" id="backBtn" href="/pt/">← Voltar</a><nav class="crumbs"><a href="/pt/">Início</a> › Minhas táticas</nav>
 <h1>★ Minhas táticas</h1>
 <p class="muted">Salve as granadas que quer aprender, separadas por mapa, e monte a sua própria execução: quem joga cada granada, em que tempo, com um .cfg para treinar no servidor offline.</p>
-<div id="mt" class="mt" data-src="/dados/partida-pt.json" data-i18n='{"add": "+ Adicionar granada deste mapa\u2026", "at": "Tempo (s)", "cfg": "Baixar .cfg", "cfg_help": ["Copie para .../Counter-Strike Global Offensive/game/csgo/cfg/", "No jogo: Jogar \u003e Praticar (servidor offline), abra o console e digite: exec {f}", "Depois: bind ] exe_next  e  bind [ exe_prev  (ou digite exe_next no console)", "Use so em servidor offline. Nunca em partidas online."], "cfg_ready": "Pronades: execucao com {n} granadas carregada. Digite exe_next (ou bind ] exe_next) para comecar.", "clear_btn": "Limpar", "close": "Fechar", "copied": "Link copiado!", "del": "Excluir", "del_confirm": "Excluir a execu\u00e7\u00e3o \"{n}\"?", "empty": "Nenhuma granada salva neste mapa e lado. Abra uma granada e clique em \u2606 Salvar em Minhas t\u00e1ticas, ou escolha abaixo.", "exe_default": "Exe", "exe_h": "Minha execu\u00e7\u00e3o", "exe_lead": "Clique em + Exe nas granadas salvas (at\u00e9 10). Defina o jogador e o tempo de cada uma, a partir do in\u00edcio da exe.", "exe_name": "Nome da execu\u00e7\u00e3o", "exe_name_ph": "Nome da execu\u00e7\u00e3o (ex.: Exe A r\u00e1pida)", "exe_none": "Nenhuma granada na execu\u00e7\u00e3o ainda.", "exes_h": "Execu\u00e7\u00f5es salvas", "exes_none": "Nenhuma execu\u00e7\u00e3o salva neste mapa.", "how_h": "Como treinar com o .cfg", "in_exe": "\u2713 Na exe", "lead": "Salve as granadas que quer aprender, separadas por mapa, e monte a sua pr\u00f3pria execu\u00e7\u00e3o: quem joga cada granada, em que tempo, com um .cfg para treinar no servidor offline.", "link": "Copiar link", "maps": "Mapas", "n_gren": "{n} granadas", "open": "Abrir", "player": "Jogador", "radar": "Radar da execu\u00e7\u00e3o", "radar_help": "Os pontos pequenos s\u00e3o suas granadas salvas: clique para colocar na execu\u00e7\u00e3o. Clique num n\u00famero para ver o v\u00eddeo.", "remove": "Remover", "save": "Salvar execu\u00e7\u00e3o", "saved": "Granadas salvas", "saved_ok": "Execu\u00e7\u00e3o salva!", "shared": "Execu\u00e7\u00e3o compartilhada com voc\u00ea. Confira e clique em Salvar execu\u00e7\u00e3o para guardar nas suas.", "side": {"CT": "CT", "T": "TR"}, "sync_note": "Sem conta, fica s\u00f3 neste navegador. Entre com Google ou FACEIT para levar para qualquer aparelho.", "title": "Minhas t\u00e1ticas", "to_exe": "+ Exe", "types": {"decoy": "Decoy", "flash": "Flash", "he": "HE", "molotov": "Molotov", "smoke": "Smoke"}, "video": "V\u00eddeo"}'>
+<div id="mt" class="mt" data-src="/dados/partida-pt.json" data-i18n='{"add": "+ Adicionar granada deste mapa\u2026", "at": "Tempo (s)", "cfg": "Baixar .cfg", "cfg_help": ["Copie para .../Counter-Strike Global Offensive/game/csgo/cfg/", "No jogo: Jogar \u003e Praticar (servidor offline), abra o console e digite: exec {f}", "Depois: bind ] exe_next  e  bind [ exe_prev  (ou digite exe_next no console)", "Use so em servidor offline. Nunca em partidas online."], "cfg_ready": "Pronades: execucao com {n} granadas carregada. Digite exe_next (ou bind ] exe_next) para comecar.", "clear_btn": "Limpar", "close": "Fechar", "copied": "Link copiado!", "del": "Excluir", "del_confirm": "Excluir a execu\u00e7\u00e3o \"{n}\"?", "empty": "Nenhuma granada salva neste mapa e lado. Abra uma granada e clique em \u2606 Salvar em Minhas t\u00e1ticas, ou escolha abaixo.", "exe_default": "Exe", "exe_h": "Minha execu\u00e7\u00e3o", "exe_lead": "Clique em + Exe nas granadas salvas (at\u00e9 10). Defina o jogador e o tempo de cada uma, a partir do in\u00edcio da exe.", "exe_name": "Nome da execu\u00e7\u00e3o", "exe_name_ph": "Nome da execu\u00e7\u00e3o (ex.: Exe A r\u00e1pida)", "exe_none": "Nenhuma granada na execu\u00e7\u00e3o ainda.", "exes_h": "Execu\u00e7\u00f5es salvas", "exes_none": "Nenhuma execu\u00e7\u00e3o salva neste mapa.", "gallery": "Galeria das granadas", "how_h": "Como treinar com o .cfg", "in_exe": "\u2713 Na exe", "lead": "Salve as granadas que quer aprender, separadas por mapa, e monte a sua pr\u00f3pria execu\u00e7\u00e3o: quem joga cada granada, em que tempo, com um .cfg para treinar no servidor offline.", "link": "Copiar link", "maps": "Mapas", "n_gren": "{n} granadas", "none_type": "Nenhuma granada salva desse tipo aqui.", "open": "Abrir", "order": ["smoke", "flash", "molotov", "he"], "pick_side": "Escolha TR ou CT para montar uma execu\u00e7\u00e3o.", "player": "Jogador", "plural": {"decoy": "Decoys", "flash": "Flashes", "he": "HEs", "molotov": "Molotovs", "smoke": "Smokes"}, "radar": "Radar da execu\u00e7\u00e3o", "radar_help": "Os pontos pequenos s\u00e3o suas granadas salvas: clique para colocar na execu\u00e7\u00e3o. Clique num n\u00famero para ver o v\u00eddeo.", "remove": "Remover", "save": "Salvar execu\u00e7\u00e3o", "saved": "Granadas salvas", "saved_ok": "Execu\u00e7\u00e3o salva!", "shared": "Execu\u00e7\u00e3o compartilhada com voc\u00ea. Confira e clique em Salvar execu\u00e7\u00e3o para guardar nas suas.", "side": {"CT": "CT", "T": "TR"}, "side_all": "Ambos", "sync_note": "Sem conta, fica s\u00f3 neste navegador. Entre com Google ou FACEIT para levar para qualquer aparelho.", "title": "Minhas t\u00e1ticas", "to_exe": "+ Exe", "types": {"decoy": "Decoy", "flash": "Flash", "he": "HE", "molotov": "Molotov", "smoke": "Smoke"}, "types_all": "Todas", "uses1": "{n} uso", "usesn": "{n} usos", "vid": "\u25b6 v\u00eddeo", "video": "V\u00eddeo"}'>
   <p class="mt-note muted small" id="mtNote">Sem conta, fica só neste navegador. Entre com Google ou FACEIT para levar para qualquer aparelho.</p>
   <div class="mt-shared" id="mtShared" hidden>Execução compartilhada com você. Confira e clique em Salvar execução para guardar nas suas.</div>
   <div class="mt-maps" id="mtMaps" role="tablist" aria-label="Mapas"></div>
   <div class="mt-side mm-side" role="group" aria-label="TR/CT">
-    <button type="button" data-side="T" class="side-T">TR</button><button type="button" data-side="CT" class="side-CT">CT</button>
+    <button type="button" data-side="all" class="side-all">Ambos</button><button type="button" data-side="T" class="side-T">TR</button><button type="button" data-side="CT" class="side-CT">CT</button>
   </div>
+  <section class="mt-gal" aria-labelledby="mtGalH">
+    <div class="mt-gal-head">
+      <h2 id="mtGalH">Galeria das granadas</h2>
+      <div class="mt-types" id="mtTypes" role="group" aria-label="Tipo"></div>
+    </div>
+    <div id="mtGal"></div>
+    <p class="muted" id="mtEmpty" hidden>Nenhuma granada salva neste mapa e lado. Abra uma granada e clique em ☆ Salvar em Minhas táticas, ou escolha abaixo.</p>
+    <label class="mt-add"><span class="sr-only">+ Adicionar granada deste mapa…</span>
+      <select id="mtAdd"><option value="">+ Adicionar granada deste mapa…</option></select></label>
+  </section>
   <div class="mt-grid">
     <div class="mt-radar">
       <svg viewBox="0 0 1024 1024" id="mtSvg" aria-label="Radar da execução">
@@ -125,15 +135,9 @@
     </div>
     <div class="mt-col">
       <section class="mt-box">
-        <h2>Granadas salvas</h2>
-        <div class="rows" id="mtSaved"></div>
-        <p class="muted" id="mtEmpty" hidden>Nenhuma granada salva neste mapa e lado. Abra uma granada e clique em ☆ Salvar em Minhas táticas, ou escolha abaixo.</p>
-        <label class="mt-add"><span class="sr-only">+ Adicionar granada deste mapa…</span>
-          <select id="mtAdd"><option value="">+ Adicionar granada deste mapa…</option></select></label>
-      </section>
-      <section class="mt-box">
         <h2>Minha execução</h2>
-        <p class="muted small">Clique em + Exe nas granadas salvas (até 10). Defina o jogador e o tempo de cada uma, a partir do início da exe.</p>
+        <p class="muted small" id="mtExeLead">Clique em + Exe nas granadas salvas (até 10). Defina o jogador e o tempo de cada uma, a partir do início da exe.</p>
+        <p class="mt-pick" id="mtPick" hidden>Escolha TR ou CT para montar uma execução.</p>
         <input class="mt-name" id="mtName" type="text" maxlength="60" placeholder="Nome da execução (ex.: Exe A rápida)" aria-label="Nome da execução">
         <ol class="mt-exe" id="mtExe"></ol>
         <div class="mt-actions">
@@ -166,14 +170,14 @@
 <nav class="foot-social" aria-label="Siga @pronadescs"><span class="muted">Siga @pronadescs</span>
 <a class="soc soc-youtube" href="https://www.youtube.com/@pronadescs" target="_blank" rel="noopener me" title="YouTube @pronadescs" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a><a class="soc soc-instagram" href="https://www.instagram.com/pronadescs" target="_blank" rel="noopener me" title="Instagram @pronadescs" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg></a><a class="soc soc-tiktok" href="https://www.tiktok.com/@pronadescs" target="_blank" rel="noopener me" title="TikTok @pronadescs" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.4a3 3 0 1 1-2.6-3V9a6.4 6.4 0 1 0 6 6.4V8.6a8 8 0 0 0 4.4 1.4V6.6a4.6 4.6 0 0 1-4.4-4.6z"/></svg></a>    </nav>    <p>Dados extraídos das demos oficiais das partidas. Demos: <a href="https://www.hltv.org/" rel="noopener" target="_blank">HLTV.org</a>.</p>
     <p>Projeto de fãs, gratuito. Não afiliado à Valve, HLTV, aos times ou aos organizadores dos torneios. Counter-Strike é marca da Valve Corporation.</p>
-    <p><a href="/pt/sobre/">Sobre e créditos</a> · atualizado em 2026-11-21</p>
+    <p><a href="/pt/sobre/">Sobre e créditos</a> · atualizado em 2026-11-22</p>
   </div>
 </footer>
 <script src="/static/app.js?v=7dbafbbb28" defer></script>
 <script src="/static/accounts.js?v=f84db4c60f" defer></script>
 <script src="/static/video.js?v=58a69c88b1" defer></script>
 <script src="/static/react.js?v=ba1c25c1ad" defer></script>
-<script src="/static/mytactics.js?v=c105cca767" defer></script><script>
+<script src="/static/mytactics.js?v=c9b089153e" defer></script><script>
 /* "show 10 more": reveals the next 10 hidden [data-more-item] siblings of the button; hides itself when none are left.
    The page's own entry (e.g. this player in the menu) is never hidden */
 document.querySelectorAll("[data-more-item][aria-current]").forEach(function (a) { a.hidden = false; });

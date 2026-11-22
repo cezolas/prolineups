@@ -20,7 +20,9 @@
   const setTacs = (v) => { ls.set("tactics", JSON.stringify(v)); push("tactics"); };
 
   let DATA = null, M = null, byKey = {}, byId = {};
-  const st = { map: "", side: ls.get("mtSide") || "T", exe: null };
+  // side "all" (Ambos) is the default view: the gallery shows T and CT together; an execute needs one side
+  const st = { map: "", side: "all", exe: null, types: null };
+  const ALL = () => st.side === "all";
   const drafts = {};  // unsaved execute per map + side
   const draft = () => (drafts[`${st.map}:${st.side}`] ||= { id: null, n: "", parts: [] });
 
@@ -59,29 +61,26 @@
     M = DATA.maps.find((m) => m.slug === st.map);
     byId = Object.fromEntries(M.lineups.map((l) => [l.id, l]));
     $("mtImg").setAttribute("href", M.img);
-    closeVideo();
+    closeVideo(); stopCards();
     // map chips: count of saved grenades per map
     const n = {}; favs().forEach((f) => { const k = mapOf(f.url); n[k] = (n[k] || 0) + 1; });
     $("mtMaps").innerHTML = DATA.maps.map((m) => `<button type="button" role="tab" class="chip${n[m.slug] ? " has" : ""}" data-map="${esc(m.slug)}"
       aria-selected="${m.slug === st.map}">${esc(m.name)}${n[m.slug] ? ` <b>${n[m.slug]}</b>` : ""}</button>`).join("");
     root.querySelectorAll("[data-side]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.side === st.side ? "true" : "false"));
 
-    const d = draft(), inExe = new Set(d.parts.map((p) => p.id));
-    // saved grenades of this map + side
+    const d = draft();
+    // saved grenades of this map (+ side): the gallery
     const mine = savedHere();
-    $("mtSaved").innerHTML = mine.map((l) => `<div class="row-link mt-row">
-        <span class="mt-ty" style="background:${COL[l.ty] || "#999"}" title="${esc(S.types[l.ty] || l.ty)}"></span>
-        <span class="mt-txt"><a class="row-name" href="${esc(l.u)}">${esc(l.n)}</a>
-          <span class="row-sub muted">${esc(l.fr || "?")}${l.te ? ` · ${esc(l.te)}` : ""}</span></span>
-        ${l.v ? `<button class="btn small" type="button" data-play="${esc(l.id)}" aria-label="${esc(S.video)}">▶</button>` : ""}
-        <button class="btn small mt-tog${inExe.has(l.id) ? " on" : ""}" type="button" data-tog="${esc(l.id)}" aria-pressed="${inExe.has(l.id)}">${inExe.has(l.id) ? S.in_exe : S.to_exe}</button>
-        <button class="btn small" type="button" data-unfav="${esc(l.u)}" aria-label="${esc(S.remove)}" title="${esc(S.remove)}">✕</button>
-      </div>`).join("");
-    $("mtEmpty").hidden = mine.length > 0;
-    // "add a grenade of this map": the rest of this side, most used first
+    gallery(mine, new Set(d.parts.map((p) => p.id)));
+    // "add a grenade of this map": the rest of this side (or both), most used first
     const have = new Set(mine.map((l) => l.id));
-    $("mtAdd").innerHTML = `<option value="">${esc(S.add)}</option>` + M.lineups.filter((l) => l.s === st.side && !have.has(l.id))
-      .sort((a, b) => b.c - a.c).map((l) => `<option value="${esc(l.id)}">${esc(S.types[l.ty] || l.ty)} · ${esc(l.n)}</option>`).join("");
+    $("mtAdd").innerHTML = `<option value="">${esc(S.add)}</option>` + M.lineups.filter((l) => (ALL() || l.s === st.side) && !have.has(l.id))
+      .sort((a, b) => b.c - a.c).map((l) => `<option value="${esc(l.id)}">${ALL() ? esc(S.side[l.s]) + " · " : ""}${esc(S.types[l.ty] || l.ty)} · ${esc(l.n)}</option>`).join("");
+
+    // an execute is built for one side: with "Ambos" the builder asks to pick T or CT
+    $("mtPick").hidden = !ALL();
+    ["mtExeLead", "mtName", "mtExe"].forEach((id) => { $(id).hidden = ALL(); });
+    root.querySelector(".mt-actions").hidden = ALL();
 
     // the execute being built
     $("mtName").value = d.n;
@@ -113,9 +112,72 @@
     const out = [];
     for (const f of favs()) {
       const x = byKey[key(f.url)];
-      if (x && x.m === st.map && x.l.s === st.side) out.push(x.l);
+      if (x && x.m === st.map && (ALL() || x.l.s === st.side)) out.push(x.l);
     }
     return out;
+  }
+
+  // ------------------------------------------------------------------ gallery: saved grenades as cards (like the map page), T and CT apart
+  const svgCard = (l) => {
+    const b = l.b || [0, 0, 1024, 1024];
+    return `<svg class="radar" viewBox="${b.join(" ")}" role="img" aria-label="${esc(l.n)}">
+      <image href="${esc(M.img)}" x="0" y="0" width="1024" height="1024"/>
+      <circle class="land land-${esc(l.ty)}" cx="${l.l[0]}" cy="${l.l[1]}" r="${l.lr || 10}"/>
+      ${l.p ? `<path class="traj traj-${esc(l.ty)}" d="${esc(l.p)}"/>` : ""}
+      ${l.a ? `<line class="aim" x1="${l.t[0]}" y1="${l.t[1]}" x2="${l.a[0]}" y2="${l.a[1]}"/>` : ""}
+      <circle class="spot side-${esc(l.s)}" cx="${l.t[0]}" cy="${l.t[1]}" r="7"/></svg>`;
+  };
+  const uses = (n) => (n === 1 ? S.uses1 : S.usesn).replace("{n}", n);
+  function gallery(mine, inExe) {
+    const order = S.order.filter((ty) => mine.some((l) => l.ty === ty));
+    if (!st.types) st.types = new Set(S.order);
+    const on = (ty) => st.types.has(ty);
+    const allOn = order.every(on);
+    $("mtTypes").innerHTML = order.length ? `<button type="button" class="chip${allOn ? " on" : ""}" data-ty="" aria-pressed="${allOn}">${esc(S.types_all)} <span class="n">${mine.length}</span></button>` +
+      order.map((ty) => `<button type="button" class="chip${on(ty) && !allOn ? " on" : ""}" data-ty="${ty}" aria-pressed="${on(ty) && !allOn}">
+        <span class="mt-ty" style="background:${COL[ty] || "#999"}"></span>${esc(S.plural[ty] || ty)} <span class="n">${mine.filter((l) => l.ty === ty).length}</span></button>`).join("") : "";
+    $("mtEmpty").hidden = mine.length > 0;
+    if (!mine.length) { $("mtGal").innerHTML = ""; return; }
+    const sides = ALL() ? ["T", "CT"] : [st.side];
+    $("mtGal").innerHTML = sides.map((s) => {
+      const list = mine.filter((l) => l.s === s && on(l.ty));
+      const total = mine.filter((l) => l.s === s).length;
+      return `<div class="mt-gal-side">
+        ${ALL() ? `<h3><span class="badge side-${s}">${esc(S.side[s])}</span> <span class="muted">${list.length}</span></h3>` : ""}
+        ${list.length ? `<div class="cards mt-cards">${list.map((l) => card(l, inExe.has(l.id))).join("")}</div>`
+          : `<p class="muted small">${esc(total ? S.none_type : S.empty)}</p>`}</div>`;
+    }).join("");
+  }
+  function card(l, inExe) {
+    return `<div class="card mt-card${inExe ? " hl" : ""}" data-id="${esc(l.id)}">
+      <div class="mt-media"><a href="${esc(l.u)}" tabindex="-1" aria-hidden="true">${svgCard(l)}</a>
+        ${l.v ? `<button type="button" class="mt-playbtn" data-play="${esc(l.id)}" aria-label="${esc(S.video)}: ${esc(l.n)}">▶</button>` : ""}</div>
+      <div class="card-body">
+        <div class="card-badges"><span class="badge type-${esc(l.ty)}">${esc(S.types[l.ty] || l.ty)}</span><span class="badge side-${esc(l.s)}">${esc(S.side[l.s])}</span></div>
+        <h3><a href="${esc(l.u)}">${esc(l.n)}</a></h3>
+        <p class="muted">${esc(l.fr || "?")} · ${esc(uses(l.c))}</p>
+        <div class="mt-card-act">
+          ${ALL() ? "" : `<button class="btn small mt-tog${inExe ? " on" : ""}" type="button" data-tog="${esc(l.id)}" aria-pressed="${inExe}">${inExe ? S.in_exe : S.to_exe}</button>`}
+          <button class="btn small" type="button" data-unfav="${esc(l.u)}" aria-label="${esc(S.remove)}" title="${esc(S.remove)}">✕</button>
+        </div>
+      </div></div>`;
+  }
+  // the video plays inside its card (like a feed); one at a time
+  function playCard(l) {
+    stopCards();
+    const media = root.querySelector(`.mt-card[data-id="${CSS.escape(l.id)}"] .mt-media`); if (!media) return;
+    media.classList.add("playing");
+    const box = document.createElement("div"); box.className = "mt-cvid";
+    box.innerHTML = `<video playsinline muted loop controls autoplay preload="auto"></video><button type="button" class="mm-vclose" data-stop aria-label="${esc(S.close)}">✕</button>`;
+    const v = box.querySelector("video"); v.poster = l.po || ""; v.src = l.v;
+    box.classList.toggle("vert", !!l.vv);
+    media.appendChild(box);
+    if (window.PNcaps) window.PNcaps(v, l.vc || []);
+    v.play().catch(() => {});
+  }
+  function stopCards() {
+    root.querySelectorAll(".mt-cvid").forEach((b) => { const v = b.querySelector("video"); v.pause(); v.removeAttribute("src"); v.load();
+      b.parentElement.classList.remove("playing"); b.remove(); });
   }
 
   // ------------------------------------------------------------------ radar: saved grenades (small), the execute (numbered, with trajectory)
@@ -126,9 +188,9 @@
     const inExe = new Map(d.parts.map((p, i) => [p.id, i]));
     for (const l of mine) {
       if (inExe.has(l.id)) continue;
-      const g = el("g", { class: "mm-dot mt-ghost", tabindex: 0, role: "button", "aria-label": `${S.to_exe}: ${l.n}` }, dots);
+      const g = el("g", { class: "mm-dot mt-ghost", tabindex: 0, role: "button", "aria-label": `${ALL() ? S.video : S.to_exe}: ${l.n}` }, dots);
       el("circle", { cx: l.l[0], cy: l.l[1], r: 15, fill: COL[l.ty], "stroke-width": 3 }, g);
-      const go = () => toggle(l.id);
+      const go = () => (ALL() ? l.v && play(l) : toggle(l.id));
       g.addEventListener("click", go);
       g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     }
@@ -157,6 +219,7 @@
 
   // ------------------------------------------------------------------ actions
   function toggle(id) {
+    if (ALL()) return;
     const d = draft(), i = d.parts.findIndex((p) => p.id === id);
     if (i >= 0) d.parts.splice(i, 1);
     else if (d.parts.length < 10) {
@@ -172,9 +235,17 @@
     const b = e.target.closest("button"); if (!b || b.disabled) return;
     const d = draft(), ds = b.dataset;
     if (ds.map) { st.map = ds.map; ls.set("mtMap", st.map); render(); return; }
-    if (ds.side) { st.side = ds.side; ls.set("mtSide", st.side); render(); return; }
+    if (ds.side) { st.side = ds.side; render(); return; }
+    if ("ty" in ds) {   // type chips: "Todas" = every type; with all on, a type shows only it; then each one toggles
+      const order = S.order, allOn = order.every((x) => st.types.has(x));
+      if (!ds.ty) st.types = new Set(order);
+      else if (allOn) st.types = new Set([ds.ty]);
+      else { if (st.types.has(ds.ty)) st.types.delete(ds.ty); else st.types.add(ds.ty); if (!st.types.size) st.types = new Set(order); }
+      render(); return;
+    }
+    if ("stop" in ds) { stopCards(); return; }
     if (ds.tog) { toggle(ds.tog); return; }
-    if (ds.play) { const l = byId[ds.play]; if (l) { play(l); $("mtSvg").scrollIntoView({ block: "nearest", behavior: "smooth" }); } return; }
+    if (ds.play) { const l = byId[ds.play]; if (l) playCard(l); return; }
     if (ds.unfav) {
       const k = key(ds.unfav); setFavs(favs().filter((f) => key(f.url) !== k));
       const x = byKey[k]; if (x) d.parts = d.parts.filter((p) => p.id !== x.l.id);
