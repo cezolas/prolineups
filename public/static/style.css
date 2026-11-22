@@ -1258,3 +1258,6 @@ button.chip.more-btn { background: transparent; border-style: dashed; }
   .mt-card .badge { font-size: 10px; }
   .mt-playbtn { width: 34px; height: 34px; font-size: 14px; right: 6px; bottom: 6px; }
 }
+
+/* menu: sub-labels inside a group ("Por Mapa", "Por Side", "Por Time") */
+.side .nav-sub { margin: 8px 14px 2px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); opacity: .85; }
