@@ -113,7 +113,7 @@
 <a class="back-btn" id="backBtn" href="/en/">← Back</a><nav class="crumbs"><a href="/en/">Home</a> › <a href="/en/events/">Events</a><span id="gwCrumb"></span></nav>
 <div id="gwHead"><h1>Pronades events</h1>
 <p class="muted">Pronades community giveaways and actions.</p></div>
-<div id="gw" data-i18n='{"actions_h": "How to earn tickets", "auto": "Checked automatically", "auto_need_ig": "Enter your Instagram @", "auto_need_yt": "Enter your YouTube @", "auto_ok": "\u2713 {n} comment(s) found", "auto_wait": "Not found yet. We check a few times a day", "back": "\u2190 All events", "closed": "Entries closed", "declared": "Checked on draw day", "desc": "Pronades community giveaways and actions: dates, rules and how to join.", "did": "Done", "draft": "Draft \u00b7 admins only", "draw_at": "Draw on {d}", "draw_l": "Draw", "end_l": "End", "ends": "Entries until {d}", "err": "Could not save. Try again.", "fine": "This giveaway is not sponsored, administered or associated with Instagram, YouTube or TikTok. Before announcing, we check that the winner did every action; if not, we draw someone else.", "join": "Join", "kind": {"ig_comment": "Comment on the Instagram post", "ig_follow": "Follow on Instagram", "tt_follow": "Follow on TikTok", "visit": "Action", "yt_comment": "Comment on the YouTube video", "yt_sub": "Subscribe on YouTube"}, "lead": "Pronades community giveaways and actions.", "login": "Sign in and join", "login_h": "Sign in to join", "login_lead": "Use your Pronades account (Google, FACEIT or Steam), so each person has a single entry.", "mine": "Your tickets", "nav": "Events", "none": "No events right now. Follow Pronades on social media to hear about the next one.", "open": "Open", "people": "{n} participants", "per_comment": "{n} per comment, up to {m}", "prize": "Prize", "rules": "Rules", "rules_link": "Rules", "save": "Save my entry", "saved": "Entry saved!", "see": "See event", "st_closed": "Ended", "st_open": "Entries open", "st_soon": "Coming soon", "start_l": "Start", "starts": "Entries open {d}", "synced": "Comments checked on {d}", "ticket": "1 ticket", "tickets": "{n} tickets", "title": "Pronades events", "type_gw": "Giveaway", "winner": "Winner", "you_hint": "Only used to check your comments and to tell you if you win.", "you_ig": "Your Instagram @", "you_yt": "Your YouTube @"}' data-locale="en" data-next="/en/events/" data-account="/en/account/" aria-live="polite">
+<div id="gw" data-i18n='{"actions_h": "How to earn tickets", "auto": "Checked automatically", "auto_need_ig": "Enter your Instagram @", "auto_need_yt": "Enter your YouTube @", "auto_ok": "\u2713 {n} comment(s) found", "auto_wait": "Not found yet. We check a few times a day", "back": "\u2190 All events", "closed": "Entries closed", "declared": "Checked on draw day", "desc": "Pronades community giveaways and actions: dates, rules and how to join.", "did": "Done", "draft": "Draft \u00b7 admins only", "draw_at": "Draw on {d}", "draw_l": "Draw", "end_l": "End", "ends": "Entries until {d}", "err": "Could not save. Try again.", "fine": "This giveaway is not sponsored, administered or associated with Instagram, YouTube or TikTok. Before announcing, we check that the winner did every action; if not, we draw someone else.", "join": "Join", "kind": {"ig_comment": "Comment on the Instagram post", "ig_follow": "Follow on Instagram", "tt_follow": "Follow on TikTok", "visit": "Action", "yt_comment": "Comment on the YouTube video", "yt_sub": "Subscribe on YouTube"}, "lead": "Pronades community giveaways and actions.", "login": "Sign in and join", "login_h": "Sign in to join", "login_lead": "Use your Pronades account (Google, FACEIT or Steam), so each person has a single entry.", "mine": "Your tickets", "nav": "Events", "none": "No events right now. Follow Pronades on social media to hear about the next one.", "open": "Open", "people": "{n} participants", "per_comment": "{n} per comment, up to {m}", "prize": "Prize", "promo_desc": "During the PGL Major Singapore 2026, every account signed in to Pronades gets Premium unlocked: team plays with 2D replay, full executes, tactics, Meta Grenades, training plan and Compare my demo.\n\nNo sign-up form and nothing to pay. Just sign in with Steam, FACEIT or Google. Valid until Dec 13, the grand final.", "promo_go": "Open the Premium Area", "promo_in": "Your Premium is unlocked", "promo_login": "Sign in and activate Premium", "promo_prize": "Premium Area unlocked for every account", "promo_see": "See promo", "promo_title": "Free Premium during the PGL Major Singapore 2026", "rules": "Rules", "rules_link": "Rules", "save": "Save my entry", "saved": "Entry saved!", "see": "See event", "st_closed": "Ended", "st_live": "Live now", "st_open": "Entries open", "st_soon": "Coming soon", "start_l": "Start", "starts": "Entries open {d}", "synced": "Comments checked on {d}", "ticket": "1 ticket", "tickets": "{n} tickets", "title": "Pronades events", "type_gw": "Giveaway", "type_promo": "Promo", "winner": "Winner", "you_hint": "Only used to check your comments and to tell you if you win.", "you_ig": "Your Instagram @", "you_yt": "Your YouTube @"}' data-locale="en" data-next="/en/events/" data-account="/en/account/" data-premium="/en/premium/" aria-live="polite">
   <p class="muted">…</p>
 </div>
 <script>
@@ -140,7 +140,7 @@
       <h2 id="promoT">🏆 Free Premium during the PGL Major Singapore 2026!</h2>
       <p>During the PGL Major Singapore, everyone who signs in to Pronades gets <b>Premium unlocked</b>: team plays with 2D replay, full executes, tactics, Meta Grenades, training plan and Compare my demo.</p>
       <p>Just sign in with <b>Steam, FACEIT or Google</b>. Live now, until <b>Dec 13</b>, the grand final.</p>
-      <div class="promo-btns"><a class="btn cta" href="/en/account/?next=/en/events/">Sign in and unlock Premium</a>
+      <div class="promo-btns"><a class="btn cta" href="/en/account/?next=/en/events/">Sign in and activate Premium</a>
         <button type="button" class="btn" data-promo-close>Not now</button></div>
     </div>
     <div class="promo-in" hidden>
@@ -198,20 +198,31 @@
   function chips(e) {
     var s = state(e);
     return '<div class="ev-chips">' + (e.draft ? '<span class="ev-chip ev-draft">' + T.draft + '</span>' : "") +
-      '<span class="ev-chip">' + T.type_gw + '</span><span class="ev-chip ev-' + s + '">' +
-      (s === "open" ? T.st_open : s === "soon" ? T.st_soon : T.st_closed) + '</span></div>';
+      '<span class="ev-chip">' + (e.kind === "promo" ? T.type_promo : T.type_gw) + '</span><span class="ev-chip ev-' + s + '">' +
+      (s === "open" ? (e.kind === "promo" ? T.st_live : T.st_open) : s === "soon" ? T.st_soon : T.st_closed) + '</span></div>';
   }
   function winner(e) {
     return e.winner ? '<div class="gw-winner">🏆 ' + T.winner + ': <b>' + esc(e.winner.ig ? "@" + e.winner.ig : e.winner.yt ? "@" + e.winner.yt : e.winner.name) + '</b></div>' : "";
   }
 
   // ---- list: one clean card per event
+  function promo(e) { if (e.kind === "promo") { e.title = T.promo_title; e.prize = T.promo_prize; e.desc = T.promo_desc; } return e; }
+  function promoCta(e, signed) {
+    if (!e.open) return "";
+    return signed ? '<div class="gw-login"><b>✓ ' + T.promo_in + '</b> <a class="btn cta" href="' + root.dataset.premium + '">♛ ' + T.promo_go + '</a></div>'
+      : '<div class="gw-login"><a class="btn cta" href="' + root.dataset.account + '?next=' + encodeURIComponent(root.dataset.next) + '">' + T.promo_login + '</a></div>';
+  }
+  function promoDetail(e, signed) {
+    return '<p><a href="#">' + T.back + '</a></p><article class="ev-one" data-id="' + esc(e.id) + '"><div class="ev-body">' + chips(e) +
+      '<h1>' + esc(e.title) + '</h1><p class="ev-prize">' + T.prize + ': <b>' + esc(e.prize) + '</b></p>' + dates(e) +
+      '<div class="gw-desc">' + para(e.desc) + '</div>' + promoCta(e, signed) + '</div></article>';
+  }
   function card(e) {
     var u = "#" + encodeURIComponent(e.id);
     return '<article class="ev-card">' + (e.image ? '<a href="' + u + '"><img class="ev-img" src="' + esc(e.image) + '" alt=""></a>' : "") +
       '<div class="ev-body">' + chips(e) + '<h2><a href="' + u + '">' + esc(e.title) + '</a></h2>' +
       (e.prize ? '<p class="ev-prize">' + T.prize + ': <b>' + esc(e.prize) + '</b></p>' : "") + winner(e) + dates(e) +
-      '<div class="ev-btns"><a class="btn' + (e.open ? " cta" : "") + '" href="' + u + '">' + (e.open ? T.join : T.see) + '</a>' +
+      '<div class="ev-btns"><a class="btn' + (e.open ? " cta" : "") + '" href="' + u + '">' + (e.kind === "promo" ? T.promo_see : e.open ? T.join : T.see) + '</a>' +
       (e.rules ? '<a class="ev-rules-link" href="' + u + '/regulamento">' + T.rules_link + ' →</a>' : "") + '</div></div></article>';
   }
 
@@ -268,7 +279,7 @@
     head.hidden = !!e;
     crumb.textContent = e ? " › " + e.title : "";
     if (e) {
-      root.innerHTML = detail(e, DATA.signed_in);
+      root.innerHTML = e.kind === "promo" ? promoDetail(e, DATA.signed_in) : detail(e, DATA.signed_in);
       document.title = e.title + " · " + T.nav;
       var r = m[1] === "regulamento" && document.getElementById("regulamento");
       if (r) r.scrollIntoView(); else window.scrollTo(0, 0);
@@ -280,7 +291,7 @@
   }
   function load() {
     return fetch("/api/gw", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (j) {
-      DATA = { signed_in: !!j.signed_in, events: j.events || [] }; render();
+      DATA = { signed_in: !!j.signed_in, events: (j.events || []).map(promo) }; render();
     }).catch(function () { root.innerHTML = '<p class="muted">' + T.none + '</p>'; });
   }
   window.addEventListener("hashchange", render);

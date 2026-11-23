@@ -487,6 +487,9 @@ async function gwApi(req, env, url, sub) {
         me: entry ? { ig: entry.ig, yt: entry.yt, tickets: gwTickets(e, entry, comments) } : null,
       });
     }
+    if (Date.now() >= PROMO.start - 7 * 864e5)   // PGL Major campaign card, shown from a week before it starts and kept after as "ended"
+      out.push({ id: "premium-major-sg-2026", kind: "promo", start: new Date(PROMO.start).toISOString(), end: new Date(PROMO.end).toISOString(),
+        open: promoOn(), actions: [], participants: 0, me: null, winner: null });
     return json({ signed_in: !!sub, events: out });
   }
   if (req.method === "POST") {
