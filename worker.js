@@ -587,7 +587,7 @@ async function api(req, env, url) {
 }
 
 // ---------------------------------------------------------------- Premium Area
-const PREMIUM_PAGE = /^\/(pt|en)\/(?:(?:comparar-minha-demo|compare-my-demo|plano-de-treino|training-plan|taticas|tactics|meta-grenades)|[a-z0-9]+\/(?:jogadas|plays|execucoes|executes))(?:\/|$)/;
+const PREMIUM_PAGE = /^\/(pt|en)\/(?:(?:comparar-minha-demo|compare-my-demo|plano-de-treino|training-plan|taticas|tactics|meta-grenades|jogadas|plays)|[a-z0-9]+\/(?:jogadas|plays|execucoes|executes)|(?:time|team)\/[a-z0-9-]+\/(?:jogadas|plays))(?:\/|$)/;
 const PREMIUM_DATA = /^\/dados\/jogadas\//;
 // admins: the online Admin mirrors SHA-256 hashes of its ADMIN_EMAILS into KV "cfg:admins" (no e-mails stored here)
 async function isAdmin(env, u) {
@@ -601,7 +601,11 @@ async function isAdmin(env, u) {
   }
   return false;
 }
-const isPremium = async (env, sub) => !!(sub && env.USERS && (await env.USERS.get(`premium:${sub}`)));
+// PGL Major Singapore 2026 campaign (user's choice, 2026-11-22): every signed-in account (Google, FACEIT or Steam) is Premium
+// from Nov 24 to the grand final on Dec 13 (Brasília time); afterwards only "premium:<sub>" counts again, by itself.
+const PROMO = { start: Date.parse("2026-11-24T00:00:00-03:00"), end: Date.parse("2026-12-13T23:59:59-03:00") };
+const promoOn = () => { const now = Date.now(); return now >= PROMO.start && now <= PROMO.end; };
+const isPremium = async (env, sub) => !!(sub && ((promoOn()) || (env.USERS && (await env.USERS.get(`premium:${sub}`)))));
 async function premiumGate(req, env, url) {
   const page = url.pathname.match(PREMIUM_PAGE);
   if (!page && !PREMIUM_DATA.test(url.pathname)) return null;
