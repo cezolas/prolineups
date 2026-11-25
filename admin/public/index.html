@@ -447,7 +447,7 @@ window.addEventListener("hashchange", showView);
 const GW = { events: [], cur: null };
 const GW_KIND = { ig_comment: "Comentar no post do IG", yt_comment: "Comentar no vídeo do YT", ig_follow: "Seguir no Instagram",
                   yt_sub: "Inscrever-se no YouTube", tt_follow: "Seguir no TikTok", visit: "Outra (a pessoa marca)" };
-const GW_URL = { ig_follow: "https://www.instagram.com/pronadescs", yt_sub: "https://www.youtube.com/@pronadescs?sub_confirmation=1",
+const GW_URL = { ig_follow: "https://www.instagram.com/pronades.cs", yt_sub: "https://www.youtube.com/@pronadescs?sub_confirmation=1",
                  tt_follow: "https://www.tiktok.com/@pronadescs" };
 const GW_RULES = `1. Quem pode participar: qualquer pessoa com conta no Pronades (Google, FACEIT ou Steam). Menores de 18 anos precisam da autorização de um responsável.
 2. Período: as inscrições valem do início ao fim indicados nesta página (horário de Brasília). Comentários fora desse período não contam.
@@ -502,7 +502,7 @@ function gwRun(e) {
   const cell = (r, a) => (a.kind === "ig_comment" || a.kind === "yt_comment") ? (r.counts[a.id] ? `✓ ${r.counts[a.id]}` : "—") : (r.acts.includes(a.id) ? "marcou" : "—");
   const draws = (e.draws || []).map(d => {
     const ann = e.winner && ((d.ig && e.winner.ig === d.ig) || (!d.ig && e.winner.name && d.name.startsWith(e.winner.name)));
-    const checks = [d.ig ? `<a href="https://www.instagram.com/${esc(d.ig)}/" target="_blank" rel="noopener">perfil @${esc(d.ig)} no IG</a> (veja se segue o @pronadescs)` : "",
+    const checks = [d.ig ? `<a href="https://www.instagram.com/${esc(d.ig)}/" target="_blank" rel="noopener">perfil @${esc(d.ig)} no IG</a> (veja se segue o @pronades.cs)` : "",
                     d.yt ? `<a href="https://www.youtube.com/@${esc(d.yt)}" target="_blank" rel="noopener">canal @${esc(d.yt)}</a> (a inscrição só dá para ver se ele deixar as inscrições públicas; senão, peça um print)` : ""].filter(Boolean);
     return `<div class="gw-draw${ann ? " ann" : ""}"><b>🎲 ${esc(d.name)}</b> ${d.ig ? "· @" + esc(d.ig) : ""} ${d.yt ? "· YT @" + esc(d.yt) : ""}
       <span class="muted">· ${d.tickets} de ${d.total} tickets (${d.people} pessoas) · ${gwWhen(d.at)}</span>

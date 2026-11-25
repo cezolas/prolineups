@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Granadas de rdnzao no CS2 · Pronades</title>
+<meta name="description" content="Granadas de rdnzao: smokes, flashes e molotovs tiradas das demos, separadas por mapa, com vídeo e como jogar.">
+<link rel="canonical" href="https://pronades.com.br/pt/jogador/rdnzao/">
+<link rel="alternate" hreflang="pt" href="https://pronades.com.br/pt/jogador/rdnzao/">
+<link rel="alternate" hreflang="en" href="https://pronades.com.br/en/player/rdnzao/">
+<link rel="alternate" hreflang="x-default" href="https://pronades.com.br/pt/jogador/rdnzao/">
+<meta property="og:title" content="Granadas de rdnzao no CS2">
+<meta property="og:description" content="Granadas de rdnzao: smokes, flashes e molotovs tiradas das demos, separadas por mapa, com vídeo e como jogar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pronades.com.br/static/og-pt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Pronades">
+<meta name="theme-color" content="#0b0f15">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap">
+<script>/* one address: www and the old workers.dev address go to the main domain */
+(function () { var h = location.hostname, main = "pronades.com.br";
+  if (h !== main && h !== "localhost" && h !== "127.0.0.1" && (h === "www." + main || /\.workers\.dev$/.test(h)))
+    location.replace("https://" + main + location.pathname + location.search + location.hash); })();</script>
+<script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+  if (localStorage.getItem("sideOff") && matchMedia("(min-width: 961px)").matches) document.documentElement.classList.add("side-off"); } catch (e) {}</script>
+<link rel="icon" href="/static/favicon.svg?v=714ec3503f" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css?v=24e08ddf56">
+<script>window.I18N = {"copied": "Copiado!", "dec": ",", "kinds": {"jogador": "jogador", "lineup": "lineup", "mapa": "mapa", "time": "time", "torneio": "torneio"}, "lineup_1": "lineup", "lineup_n": "lineups", "no_results": "Nada encontrado.", "open": "Abrir", "plant_after": "plant +{s}s", "plant_in": "plant em {s}s", "report_fail": "N\u00e3o deu para enviar agora, tente mais tarde.", "report_limit": "Voc\u00ea j\u00e1 enviou v\u00e1rios reports hoje.", "report_thanks": "Obrigado! Vamos revisar.", "throws_in": "lan\u00e7a em {s}s", "v_back": "Voltar 2 segundos", "v_frame_back": "Quadro anterior", "v_frame_fwd": "Pr\u00f3ximo quadro", "v_fwd": "Avan\u00e7ar 2 segundos", "v_play": "Reproduzir / pausar"}; window.LANG = "pt";</script>
+</head>
+<body class="">
+<header class="top">
+  <div class="top-in">
+    <button class="menu-btn" id="menuBtn" aria-label="Mostrar ou ocultar o menu" aria-controls="side" aria-expanded="false">☰</button>
+    <a class="logo wordmark" href="/pt/" aria-label="Pronades">Pro<span>nades</span><img class="he-buddy" src="/static/brand/he-buddy.svg?v=714ec3503f" alt="" width="22" height="22"></a>
+    <div class="search">
+      <input id="q" type="search" placeholder="Buscar mapa, jogador, time, smoke…" autocomplete="off" aria-label="Buscar">
+      <div id="results" class="results" hidden></div>
+    </div>
+    <a class="premium-btn" href="/pt/modo-partida/" title="Modo partida"><span aria-hidden="true">📱</span><span class="pb-l">Modo partida</span></a>
+    <nav class="langs" aria-label="Idioma">
+<a href="/pt/jogador/rdnzao/" hreflang="pt" lang="pt" aria-current="true" title="Português" aria-label="Português"><img class="lang-flag" src="/static/flags/br.svg?v=17969b5ac0" alt="Português" width="24" height="18"></a><a href="/en/player/rdnzao/" hreflang="en" lang="en" title="English" aria-label="English"><img class="lang-flag" src="/static/flags/gb.svg?v=161ee20a0a" alt="English" width="24" height="18"></a>    </nav>
+    <a class="login-btn" id="loginBtn" href="/pt/conta/" data-account="conta" hidden>Entrar</a>
+    <div class="me-wrap">
+      <a class="me-btn" id="meBtn" href="/pt/conta/" hidden aria-label="Minha conta" aria-haspopup="menu" aria-expanded="false" aria-controls="meMenu"><img alt="" width="28" height="28" referrerpolicy="no-referrer" hidden><span>Conta</span><span class="me-caret" aria-hidden="true">▾</span></a>
+      <div class="me-menu" id="meMenu" role="menu" hidden>
+        <div class="me-head"><b id="meName"></b><span class="muted small" id="meMail"></span><span class="me-plan" id="mePlan" data-free="Plano Gratuito" data-premium="♛ Premium"></span></div>
+        <a role="menuitem" href="/pt/conta/">👤 Minha conta</a>
+        <a role="menuitem" href="/pt/minha-faceit/">◉ Minha FACEIT</a>
+        <a role="menuitem" href="/pt/minha-steam/">◎ Minha Steam</a>
+        <a role="menuitem" href="/pt/minhas-taticas/">★ Minhas táticas</a>
+        <a role="menuitem" href="/pt/premium/">♛ Área Premium</a>
+        <a role="menuitem" href="https://prolineups-admin.cezolas.workers.dev" id="meAdmin" class="me-admin" target="_blank" rel="noopener" hidden>⚙ Painel Admin</a>
+        <div class="me-sep"></div>
+        <a role="menuitem" class="me-out" href="/auth/logout?lang=pt">⎋ Sair</a>
+      </div>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar modo claro/escuro" title="Alternar modo claro/escuro"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><g stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" id="side" aria-label="Navegação">
+    <nav>
+      <a href="/pt/"><span class="nl">Início</span></a>
+      <a href="/pt/minha-faceit/"><span>◉ Minha FACEIT</span></a>
+      <a href="/pt/minha-steam/"><span>◎ Minha Steam</span></a>
+      <a href="/pt/funcoes/"><span>👥 Funções</span></a>
+      <a href="/pt/analises/"><span>▤ Análises</span></a>
+      <a class="nav-gw" href="/pt/eventos/"><span>🎁 Eventos</span></a>
+      <details class="nav-g" data-k="maps">
+        <summary class="nav-h"><a href="/pt/mapas/">Granadas</a></summary>
+        <div class="nav-sub">Por Mapa</div>
+<a href="/pt/ancient/"><span class="nl">Ancient</span><span class="n">68</span></a><a href="/pt/anubis/"><span class="nl">Anubis</span><span class="n">40</span></a><a href="/pt/cache/"><span class="nl">Cache</span><span class="n">47</span></a><a href="/pt/dust2/"><span class="nl">Dust2</span><span class="n">66</span></a><a href="/pt/inferno/"><span class="nl">Inferno</span><span class="n">37</span></a><a href="/pt/mirage/"><span class="nl">Mirage</span><span class="n">90</span></a><a href="/pt/nuke/"><span class="nl">Nuke</span><span class="n">43</span></a>        <div class="nav-sub">Por Side</div>
+<a href="/pt/granadas/tr/"><span class="nl">TR</span><span class="n">216</span></a><a href="/pt/granadas/ct/"><span class="nl">CT</span><span class="n">175</span></a>      </details>
+      <details class="nav-g" data-k="plays">
+        <summary class="nav-h"><a href="/pt/jogadas/">Jogadas dos Pros</a></summary>
+        <div class="nav-sub">Por Mapa</div>
+<a href="/pt/ancient/jogadas/"><span class="nl">Ancient</span><span class="n">28</span></a><a href="/pt/anubis/jogadas/"><span class="nl">Anubis</span><span class="n">8</span></a><a href="/pt/cache/jogadas/"><span class="nl">Cache</span><span class="n">11</span></a><a href="/pt/dust2/jogadas/"><span class="nl">Dust2</span><span class="n">19</span></a><a href="/pt/inferno/jogadas/"><span class="nl">Inferno</span><span class="n">11</span></a><a href="/pt/mirage/jogadas/"><span class="nl">Mirage</span><span class="n">31</span></a><a href="/pt/nuke/jogadas/"><span class="nl">Nuke</span><span class="n">19</span></a>        <div class="nav-sub">Por Time</div>
+<a href="/pt/time/g2/jogadas/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/de.svg" alt="Alemanha" title="Alemanha" width="16" height="12"></span>G2</span><span class="n">12</span></a><a href="/pt/time/mouz/jogadas/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/de.svg" alt="Alemanha" title="Alemanha" width="16" height="12"></span>MOUZ</span><span class="n">10</span></a><a href="/pt/time/spirit/jogadas/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ru.svg" alt="Rússia" title="Rússia" width="16" height="12"></span>Spirit</span><span class="n">8</span></a><a href="/pt/time/falcons/jogadas/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/sa.svg" alt="Arábia Saudita" title="Arábia Saudita" width="16" height="12"></span>Falcons</span><span class="n">8</span></a><a href="/pt/time/vitality/jogadas/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/fr.svg" alt="França" title="França" width="16" height="12"></span>Vitality</span><span class="n">8</span></a><a href="/pt/time/eternal-fire/jogadas/"><span class="nl"><span class="nav-flag"></span>Eternal Fire</span><span class="n">8</span></a><a href="/pt/time/fut/jogadas/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/tr.svg" alt="Turquia" title="Turquia" width="16" height="12"></span>FUT</span><span class="n">8</span></a><a href="/pt/time/furia/jogadas/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>FURIA</span><span class="n">7</span></a><a href="/pt/time/heroic/jogadas/"><span class="nl"><span class="nav-flag"></span>Heroic</span><span class="n">5</span></a><a href="/pt/time/lynn-vision-gaming/jogadas/"><span class="nl"><span class="nav-flag"></span>Lynn Vision Gaming</span><span class="n">4</span></a><a href="/pt/time/imperial-esports/jogadas/"><span class="nl"><span class="nav-flag"></span>Imperial Esports</span><span class="n">4</span></a><a href="/pt/time/ninjas-in-pyjamas/jogadas/"><span class="nl"><span class="nav-flag"></span>Ninjas in Pyjamas</span><span class="n">4</span></a><a href="/pt/time/parivision/jogadas/"><span class="nl"><span class="nav-flag"></span>PARIVISION</span><span class="n">4</span></a><a href="/pt/time/100-thieves/jogadas/"><span class="nl"><span class="nav-flag"></span>100 Thieves</span><span class="n">4</span></a><a href="/pt/time/9z-globant/jogadas/"><span class="nl"><span class="nav-flag"></span>9z Globant</span><span class="n">4</span></a><a href="/pt/time/magic/jogadas/"><span class="nl"><span class="nav-flag"></span>Magic</span><span class="n">4</span></a><a href="/pt/time/pvision/jogadas/"><span class="nl"><span class="nav-flag"></span>PVISION</span><span class="n">4</span></a><a href="/pt/time/dendele/jogadas/"><span class="nl"><span class="nav-flag"></span>DENDELE</span><span class="n">4</span></a><a href="/pt/time/chinggis-warriors/jogadas/"><span class="nl"><span class="nav-flag"></span>Chinggis Warriors</span><span class="n">3</span></a><a href="/pt/time/legacy/jogadas/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>Legacy</span><span class="n">3</span></a><a href="/pt/time/team-liquid/jogadas/"><span class="nl"><span class="nav-flag"></span>Team Liquid</span><span class="n">3</span></a><a href="/pt/time/m80/jogadas/"><span class="nl"><span class="nav-flag"></span>M80</span><span class="n">2</span></a><a href="/pt/time/flyquest/jogadas/"><span class="nl"><span class="nav-flag"></span>FlyQuest</span><span class="n">2</span></a><a href="/pt/time/wildcard/jogadas/"><span class="nl"><span class="nav-flag"></span>Wildcard</span><span class="n">2</span></a><a href="/pt/time/gosh/jogadas/"><span class="nl"><span class="nav-flag"></span>GOSH</span><span class="n">2</span></a>      </details>
+      <details class="nav-g" data-k="events">
+        <summary class="nav-h"><a href="/pt/torneios/">Torneios</a></summary>
+<a href="/pt/torneio/pgl-major-singapore-2026-stage-1/"><span class="nl">PGL Major Singapore 2026 Stage 1</span></a><a href="/pt/torneio/pgl-cluj-napoca-2027-closed-qualifier/"><span class="nl">PGL Cluj Napoca 2027 Closed Qualifier</span></a><a href="/pt/torneio/blast-rivals-2026-season-2/"><span class="nl">BLAST Rivals 2026 Season 2</span></a>      </details>
+      <details class="nav-g" data-k="players">
+        <summary class="nav-h"><a href="/pt/jogadores/">Jogadores</a></summary>
+<a href="/pt/jogador/21zweih/"><span class="nl"><span class="nav-flag"></span>21zweih <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/adamb/"><span class="nl"><span class="nav-flag"></span>adamb <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/alistair/"><span class="nl"><span class="nav-flag"></span>aliStair <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/apex/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/fr.svg" alt="França" title="França" width="16" height="12"></span>apEX <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/art/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>art <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/asap/"><span class="nl"><span class="nav-flag"></span>asap <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/awwwww/"><span class="nl"><span class="nav-flag"></span>AWwwww <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/brollan/"><span class="nl"><span class="nav-flag"></span>Brollan <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/c4llm3su3/"><span class="nl"><span class="nav-flag"></span>C4LLM3SU3 <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/chelo/"><span class="nl"><span class="nav-flag"></span>chelo <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/chr1zn/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Chr1zN <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/cool4st/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>cool4st <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/coolio/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>coolio <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/cxzi/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Cxzi <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/decenty/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>decenty <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/dem0n/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>dem0n <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/dev1ce/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>dev1ce <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/dgt/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>dgt <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/doc/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>doc <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/donk/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ru.svg" alt="Rússia" title="Rússia" width="16" height="12"></span>donk <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/dumau/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>dumau <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/dziugss/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/lt.svg" alt="Lituânia" title="Lituânia" width="16" height="12"></span>dziugss <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/elige/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>EliGE <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/emiliaqaq/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>EmiliaQAQ <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/fallen/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>FalleN <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/fl1t/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>FL1T <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/flamez/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/il.svg" alt="Israel" title="Israel" width="16" height="12"></span>flameZ <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/fr3nd/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>fr3nd <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/fury5k/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>fury5k <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/gafolo/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>gafolo <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/gizmy/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Gizmy <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/heavygod/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/il.svg" alt="Israel" title="Israel" width="16" height="12"></span>HeavyGod <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/hext/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>HexT <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/history/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>history <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/hobbit/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>hobbit <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/huasopeek/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>HUASOPEEK <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/hunter/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ba.svg" alt="Bósnia" title="Bósnia" width="16" height="12"></span>huNter <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/ins/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>INS <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/jame/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Jame <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/jba/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>JBa <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/jks/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>jks <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/jorko/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Jorko <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/jottaaa/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>jottAAA <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/jt/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>JT <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/karrigan/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/dk.svg" alt="Dinamarca" title="Dinamarca" width="16" height="12"></span>karrigan <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/koala/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>koala <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/krimbo/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Krimbo <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/kscerato/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>KSCERATO <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/ksloks/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>ksloks <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/kvem/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Kvem <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/kyousuke/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ru.svg" alt="Rússia" title="Rússia" width="16" height="12"></span>kyousuke <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/lake/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Lake <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/latto/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>latto <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/lattykk/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>lattykk <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/luchov/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>luchov <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/m0nesy/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ru.svg" alt="Rússia" title="Rússia" width="16" height="12"></span>m0NESY <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/magisk/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Magisk <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/magixx/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ru.svg" alt="Rússia" title="Rússia" width="16" height="12"></span>magixx <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/malbsmd/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>malbsMd <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/martinezsa/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>MartinezSa <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/masval/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>MaSvAl <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/matys/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/sk.svg" alt="Eslováquia" title="Eslováquia" width="16" height="12"></span>MATYS <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/max/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>max <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/maxxkor/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>maxxkor <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/mezii/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/gb.svg" alt="Reino Unido" title="Reino Unido" width="16" height="12"></span>mezii <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/mistem/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>MisteM <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/molodoy/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/kz.svg" alt="Cazaquistão" title="Cazaquistão" width="16" height="12"></span>molodoy <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/mzinho/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>mzinho <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/naf-fly/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>NAF-FLY <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/nemanha/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>nEMANHA <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/nertz/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/il.svg" alt="Israel" title="Israel" width="16" height="12"></span>NertZ <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/nettik/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>nettik <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/niko/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ba.svg" alt="Bósnia" title="Bósnia" width="16" height="12"></span>NiKo <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/nilo/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>nilo <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/noway/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>noway <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/poiii/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>poiii <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/pr/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>PR <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/r1nkle/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ua.svg" alt="Ucrânia" title="Ucrânia" width="16" height="12"></span>r1nkle <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/rain/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>rain <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/rdnzao/" data-more-item hidden aria-current="page"><span class="nl"><span class="nav-flag"></span>rdnzao <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/reck/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>reck <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/regali/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>regali <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/ropz/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ee.svg" alt="Estônia" title="Estônia" width="16" height="12"></span>ropz <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/roux/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>ROUX <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/s1mple/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>s1mple <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/s1n/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>s1n <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/saadzin/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>saadzin <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/sfade8/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>sFade8 <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/sh1ro/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ru.svg" alt="Rússia" title="Rússia" width="16" height="12"></span>sh1ro <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/sirah/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>sirah <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/sjuush/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>sjuush <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/sk0r/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>sk0R <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/slaxz/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>slaxz- <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/soulfly/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>soulfly <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/spinx/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/il.svg" alt="Israel" title="Israel" width="16" height="12"></span>Spinx <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/starry/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Starry <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/stavn/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>stavn <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/sunpayus/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/es.svg" alt="Espanha" title="Espanha" width="16" height="12"></span>SunPayus <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/susp/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>susp <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/swisher/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Swisher <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/tenzy/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>tenzy <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/teses/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/dk.svg" alt="Dinamarca" title="Dinamarca" width="16" height="12"></span>TeSeS <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/tikuak/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>tikuak <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/tn1r/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ru.svg" alt="Rússia" title="Rússia" width="16" height="12"></span>tN1R <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/torzsi/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/hu.svg" alt="Hungria" title="Hungria" width="16" height="12"></span>torzsi <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/try/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ar.svg" alt="Argentina" title="Argentina" width="16" height="12"></span>try <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/vexite/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Vexite <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/vini/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>VINI <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/westmelon/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>westmelon <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/xelex/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>xelex <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/xertion/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/il.svg" alt="Israel" title="Israel" width="16" height="12"></span>xertioN <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/xfl0ud/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/tr.svg" alt="Turquia" title="Turquia" width="16" height="12"></span>xfl0ud <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/xielo/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>xiELO <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/xkacpersky/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>xKacpersky <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/yekindar/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/lv.svg" alt="Letônia" title="Letônia" width="16" height="12"></span>YEKINDAR <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/yuurih/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>yuurih <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/z4kr/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>z4KR <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/zont1x/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ua.svg" alt="Ucrânia" title="Ucrânia" width="16" height="12"></span>zont1x <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/zywoo/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/fr.svg" alt="França" title="França" width="16" height="12"></span>ZywOo <span class="role role-awp sm">AWP</span></span></a><button type="button" class="more-btn side-more" data-show-more>+ Mostrar mais 10</button><button type="button" class="more-btn side-more" data-show-less hidden>− Mostrar menos</button>
+        <a class="more" href="/pt/jogadores/">ver todos (119)</a>      </details>
+      <details class="nav-g" data-k="teams">
+        <summary class="nav-h"><a href="/pt/times/">Times</a></summary>
+<a href="/pt/time/100-thieves/"><span class="nl"><span class="nav-flag"></span>100 Thieves</span></a><a href="/pt/time/9z-globant/"><span class="nl"><span class="nav-flag"></span>9z Globant</span></a><a href="/pt/time/chinggis-warriors/"><span class="nl"><span class="nav-flag"></span>Chinggis Warriors</span></a><a href="/pt/time/dendele/"><span class="nl"><span class="nav-flag"></span>DENDELE</span></a><a href="/pt/time/eternal-fire/"><span class="nl"><span class="nav-flag"></span>Eternal Fire</span></a><a href="/pt/time/falcons/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/sa.svg" alt="Arábia Saudita" title="Arábia Saudita" width="16" height="12"></span>Falcons</span></a><a href="/pt/time/flyquest/"><span class="nl"><span class="nav-flag"></span>FlyQuest</span></a><a href="/pt/time/furia/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>FURIA</span></a><a href="/pt/time/fut/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/tr.svg" alt="Turquia" title="Turquia" width="16" height="12"></span>FUT</span></a><a href="/pt/time/g2/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/de.svg" alt="Alemanha" title="Alemanha" width="16" height="12"></span>G2</span></a><a href="/pt/time/gosh/"><span class="nl"><span class="nav-flag"></span>GOSH</span></a><a href="/pt/time/heroic/"><span class="nl"><span class="nav-flag"></span>Heroic</span></a><a class="more" href="/pt/times/">ver todos (25)</a>      </details>
+      <details class="nav-g nav-premium" data-k="premium">
+        <summary class="nav-h"><a href="/pt/premium/">♛ Área Premium</a></summary>
+        <a href="/pt/comparar-minha-demo/"><span class="nl"><span class="nav-flag">⇄</span>Comparar minha demo</span></a>
+        <a href="/pt/plano-de-treino/"><span class="nl"><span class="nav-flag">🎯</span>Plano de treino</span></a>
+        <a href="/pt/taticas/"><span class="nl"><span class="nav-flag">♟</span>Táticas</span></a>
+        <a href="/pt/meta-grenades/"><span class="nl"><span class="nav-flag">🔥</span>Meta Grenades</span></a>
+      </details>
+      <div class="nav-sep"></div>
+      <a href="/pt/sobre/"><span class="nl">Sobre</span></a>
+      <a href="/pt/privacidade/"><span class="nl">Privacidade</span></a>
+      <button type="button" class="side-collapse" id="sideCollapse" aria-controls="side">« Recolher menu</button>
+    </nav>
+    <script>
+      /* every section always starts collapsed, on computers and phones (user's choice, 2026-11-21: Maps, then phones,
+         then Premium kept reopening from the remembered state); clear what older versions saved */
+      try { localStorage.removeItem("navOpen"); } catch (e) {}
+    </script>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main class="content">
+<a class="back-btn" id="backBtn" href="/pt/">← Voltar</a><nav class="crumbs"><a href="/pt/">Início</a> › <a href="/pt/jogadores/">Jogadores</a> › rdnzao</nav>
+<h1> Granadas de rdnzao <span class="role role-rifler">Rifler</span></h1>
+<p class="muted">
+<span class="pl-team">DENDELE</span> · 10 granadas em 2 mapas
+</p>
+<section class="perf-sec"><h2>Perfil de desempenho</h2>
+  <div class="perf-card">
+  <div class="perf-rating" title="Cada categoria vai de 0 a 100 e mostra onde o jogador fica entre todos os pros das nossas demos (100 = o melhor da base). Nota Pronades: 1,00 = jogador médio. Calculado direto das demos, sem dano/ADR."><span>Nota Pronades</span>
+    <b class="bad">0,58</b></div>
+  <div class="perf-row" title="Abates por round e rounds com 2+ abates"><span>Poder de fogo</span><b>0<small>/100</small></b>
+    <i class="perf-bar"><i style="width:0%" class="lo"></i></i></div>
+  <div class="perf-row" title="Vezes em que foi o primeiro TR a pisar no bomb, e quanto das suas mortes foram trocadas"><span>Entrada</span><b>20<small>/100</small></b>
+    <i class="perf-bar"><i style="width:20%" class="lo"></i></i></div>
+  <div class="perf-row" title="Abates que vingam um companheiro em até 5 s"><span>Trocas</span><b>3<small>/100</small></b>
+    <i class="perf-bar"><i style="width:3%" class="lo"></i></i></div>
+  <div class="perf-row" title="Primeiros abates do round e % de duelos de abertura vencidos"><span>Abertura</span><b>72<small>/100</small></b>
+    <i class="perf-bar"><i style="width:72%" class="hi"></i></i></div>
+  <div class="perf-row" title="Abates depois da 3ª morte do round e clutches vencidos"><span>Fim de round</span><b>0<small>/100</small></b>
+    <i class="perf-bar"><i style="width:0%" class="lo"></i></i></div>
+  <div class="perf-row" title="Abates com rifles de precisão (AWP, Scout, autos) por round"><span>AWP</span><b>0<small>/100</small></b>
+    <i class="perf-bar"><i style="width:0%" class="lo"></i></i></div>
+  <div class="perf-row" title="Granadas por round, inimigos cegados e abates com granada"><span>Utilitário</span><b>50<small>/100</small></b>
+    <i class="perf-bar"><i style="width:50%" class=""></i></i></div>
+<div class="muted small perf-based">37 rounds em 2 partidas</div></div>
+  <p class="muted small">Cada categoria vai de 0 a 100 e mostra onde o jogador fica entre todos os pros das nossas demos (100 = o melhor da base). Nota Pronades: 1,00 = jogador médio. Calculado direto das demos, sem dano/ADR.</p></section>
+<section class="ent-tac" id="tac-list">
+  <h2>Táticas</h2>
+  <p class="muted small">As entradas em que o jogador estava no time atacante e as execuções em que jogou pelo menos uma das granadas.</p>
+  <div class="ent-tac-cols">
+    <div><h3>Entradas no bomb <span class="muted small">(4)</span></h3>
+      <ul class="ent-tac-list">
+        <li><a href="/pt/ancient/jogadas/dendele-b/">▶  Entrada B da DENDELE</a>
+          <span class="muted small">Ancient · jogou 2 de 2 rounds · round ganho em 100%</span></li>
+        <li><a href="/pt/anubis/jogadas/dendele-a/">▶  Entrada A da DENDELE</a>
+          <span class="muted small">Anubis · jogou 2 de 2 rounds · round ganho em 100%</span></li>
+        <li><a href="/pt/ancient/jogadas/dendele-a/">▶  Entrada A da DENDELE</a>
+          <span class="muted small">Ancient · jogou 1 de 1 rounds · round ganho em 100%</span></li>
+        <li><a href="/pt/anubis/jogadas/dendele-b/">▶  Entrada B da DENDELE</a>
+          <span class="muted small">Anubis · jogou 1 de 1 rounds · round ganho em 100%</span></li>
+      </ul></div>
+    <div><h3>Execuções de granadas <span class="muted small">(1)</span></h3>
+      <ul class="ent-tac-list">
+        <li><a href="/pt/ancient/execucoes/t-9f63eb/">Execução: Meio + Casa</a>
+          <span class="muted small">Ancient · 4 granadas · 1× com ele · round ganho em 40%</span></li>
+      </ul></div>
+  </div>
+</section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="g-smoke" viewBox="0 0 24 24">
+      <rect x="7" y="6" width="10" height="16" rx="2.5" fill="#c9d0d8" stroke="#111" stroke-width="1.6"/>
+      <rect x="7" y="11" width="10" height="3" fill="#7b8794"/>
+      <rect x="9" y="2.5" width="6" height="4" rx="1" fill="#9aa5b1" stroke="#111" stroke-width="1.4"/>
+      <path d="M15 4 h4 v3" fill="none" stroke="#111" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="g-flash" viewBox="0 0 24 24">
+      <rect x="7" y="6" width="10" height="16" rx="2.5" fill="#f4f1e6" stroke="#111" stroke-width="1.6"/>
+      <path d="M13 9 l-3 5 h2.5 l-1.5 5 l4-6 h-2.5 z" fill="#f2c200" stroke="#111" stroke-width=".8"/>
+      <rect x="9" y="2.5" width="6" height="4" rx="1" fill="#b9b39d" stroke="#111" stroke-width="1.4"/>
+      <path d="M15 4 h4 v3" fill="none" stroke="#111" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="g-molotov" viewBox="0 0 24 24">
+      <path d="M10 8 h4 v3 l2.5 3 v7.5 a1.5 1.5 0 0 1 -1.5 1.5 h-6 a1.5 1.5 0 0 1 -1.5 -1.5 v-7.5 l2.5 -3 z" fill="#8a5a2b" stroke="#111" stroke-width="1.5"/>
+      <rect x="8" y="15" width="8" height="4" fill="#d9c08a"/>
+      <path d="M12 1.5 c2.5 2 2.8 4 1.5 6 c-.3-1.2-1-1.8-1.6-2.2 c.2 1.3-.6 2-1.4 2.2 c-1-1.7-.6-3.8 1.5-6 z" fill="#ff8a1f" stroke="#7a2c00" stroke-width=".8"/>
+    </symbol>
+    <symbol id="g-he" viewBox="0 0 24 24">
+      <circle cx="12" cy="14" r="7.5" fill="#5b6b3a" stroke="#111" stroke-width="1.6"/>
+      <path d="M7 12 h10 M7 16 h10 M10 7.5 v13 M14 7.5 v13" stroke="#3d4a25" stroke-width="1"/>
+      <rect x="10" y="3.5" width="4" height="4" rx="1" fill="#9aa5b1" stroke="#111" stroke-width="1.3"/>
+      <path d="M14 5 h4 l-1 4" fill="none" stroke="#111" stroke-width="1.4"/>
+      <circle cx="12" cy="14" r="2.2" fill="#e0605a"/>
+    </symbol>
+  </defs>
+</svg><section class="sig" id="assinatura">
+  <h2>Assinatura de utilitária</h2>  <p class="muted">Todas as granadas que ele jogou nas partidas (não só as lineups publicadas), por mapa e lado, comparadas com a média dos jogadores no mesmo mapa e lado. ▲/▼ = 15% acima/abaixo da média.</p>
+  <div class="seg sig-maps" role="tablist"><button role="tab" data-sig="anubis" class="on">Anubis</button><button role="tab" data-sig="ancient">Ancient</button></div>
+  <div class="sig-map" data-sig-panel="anubis">
+    <div class="sig-cols">
+    <div class="sig-col">
+      <h3><span class="badge side-T">TR</span> 9 rounds · 18 granadas</h3>
+      <div class="mix" title="Mix de granadas"><span class="mix-smoke" style="width: 33.3%">33%</span><span class="mix-flash" style="width: 50.0%">50%</span><span class="mix-molotov" style="width: 16.7%">17%</span></div>
+      <div class="mix-legend muted small"><span><i class="dot-nade type-smoke"></i>Smokes</span><span><i class="dot-nade type-flash"></i>Flashes</span><span><i class="dot-nade type-molotov"></i>Molotovs</span><span><i class="dot-nade type-he"></i>HEs</span></div>
+      <table class="sig-table">
+        <thead><tr><th></th><th>rdnzao</th><th>Média dos jogadores</th></tr></thead>
+        <tbody>
+          <tr><td>Granadas por round</td><td>2,0</td><td>2,3</td></tr>
+          <tr class="sub"><td>Smokes por round</td><td>0,67</td><td>0,70</td></tr>
+          <tr class="sub"><td>Flashes por round</td><td>1,00 <span class="up" title="comparado com a média dos times">▲</span></td><td>0,82</td></tr>
+          <tr class="sub"><td>Molotovs por round</td><td>0,33 <span class="down" title="comparado com a média dos times">▼</span></td><td>0,58</td></tr>
+          <tr class="sub"><td>HEs por round</td><td>0,00 <span class="down" title="comparado com a média dos times">▼</span></td><td>0,24</td></tr>
+          <tr><td>Inimigos cegados por flash</td><td>1,00 <span class="up" title="comparado com a média dos times">▲</span></td><td>0,83</td></tr>
+          <tr><td>Flashes que cegam o próprio time (≥1s)</td><td>11%</td><td>23%</td></tr>
+          <tr><td>Kills com granada a cada 10 rounds</td><td>0,0 <span class="down" title="comparado com a média dos times">▼</span></td><td>0,1</td></tr>
+          <tr><td>Tempo mediano do lançamento (round)</td><td>0:13</td><td>0:33</td></tr>
+        </tbody>
+      </table>
+      <figure class="heat">
+        <svg viewBox="0 0 1024 1024" role="img" aria-label="Onde as granadas caem · Anubis TR">
+          <image href="/static/radars/anubis.webp" x="0" y="0" width="1024" height="1024"/>
+<use class="h h0 one" href="#g-smoke" x="410.0" y="561.0" width="16.0" height="16.0"><title>1× Smokes</title></use><use class="h h1 one" href="#g-flash" x="230.0" y="545.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h1 one" href="#g-flash" x="284.0" y="562.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h1 one" href="#g-flash" x="614.0" y="626.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h0 one" href="#g-smoke" x="391.0" y="621.0" width="16.0" height="16.0"><title>1× Smokes</title></use><use class="h h1 one" href="#g-flash" x="798.0" y="474.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h1 one" href="#g-flash" x="649.0" y="291.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h0 one" href="#g-smoke" x="534.0" y="337.0" width="16.0" height="16.0"><title>1× Smokes</title></use><use class="h h1 one" href="#g-flash" x="657.0" y="385.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h0 one" href="#g-smoke" x="634.0" y="378.0" width="16.0" height="16.0"><title>1× Smokes</title></use><use class="h h1 one" href="#g-flash" x="669.0" y="362.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h1 one" href="#g-flash" x="695.0" y="409.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h1 one" href="#g-flash" x="619.0" y="626.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h2 one" href="#g-molotov" x="838.0" y="430.0" width="16.0" height="16.0"><title>1× Molotovs</title></use><use class="h h0" href="#g-smoke" x="839.5" y="356.5" width="23.0" height="23.0"><title>2× Smokes</title></use><use class="h h2" href="#g-molotov" x="630.5" y="375.5" width="23.0" height="23.0"><title>2× Molotovs</title></use>        </svg>
+        <figcaption class="muted small">Onde as granadas caem (cada ponto é uma granada).</figcaption>
+      </figure>
+    </div>
+    <div class="sig-col">
+      <h3><span class="badge side-CT">CT</span> 12 rounds · 39 granadas</h3>
+      <div class="mix" title="Mix de granadas"><span class="mix-smoke" style="width: 35.9%">36%</span><span class="mix-flash" style="width: 15.4%">15%</span><span class="mix-molotov" style="width: 33.3%">33%</span><span class="mix-he" style="width: 15.4%">15%</span></div>
+      <div class="mix-legend muted small"><span><i class="dot-nade type-smoke"></i>Smokes</span><span><i class="dot-nade type-flash"></i>Flashes</span><span><i class="dot-nade type-molotov"></i>Molotovs</span><span><i class="dot-nade type-he"></i>HEs</span></div>
+      <table class="sig-table">
+        <thead><tr><th></th><th>rdnzao</th><th>Média dos jogadores</th></tr></thead>
+        <tbody>
+          <tr><td>Granadas por round</td><td>3,2 <span class="up" title="comparado com a média dos times">▲</span></td><td>1,9</td></tr>
+          <tr class="sub"><td>Smokes por round</td><td>1,17 <span class="up" title="comparado com a média dos times">▲</span></td><td>0,68</td></tr>
+          <tr class="sub"><td>Flashes por round</td><td>0,50</td><td>0,49</td></tr>
+          <tr class="sub"><td>Molotovs por round</td><td>1,08 <span class="up" title="comparado com a média dos times">▲</span></td><td>0,43</td></tr>
+          <tr class="sub"><td>HEs por round</td><td>0,50 <span class="up" title="comparado com a média dos times">▲</span></td><td>0,35</td></tr>
+          <tr><td>Inimigos cegados por flash</td><td>1,67 <span class="up" title="comparado com a média dos times">▲</span></td><td>1,02</td></tr>
+          <tr><td>Flashes que cegam o próprio time (≥1s)</td><td>17%</td><td>13%</td></tr>
+          <tr><td>Kills com granada a cada 10 rounds</td><td>0,0 <span class="down" title="comparado com a média dos times">▼</span></td><td>0,1</td></tr>
+          <tr><td>Tempo mediano do lançamento (round)</td><td>0:18</td><td>0:22</td></tr>
+        </tbody>
+      </table>
+      <figure class="heat">
+        <svg viewBox="0 0 1024 1024" role="img" aria-label="Onde as granadas caem · Anubis CT">
+          <image href="/static/radars/anubis.webp" x="0" y="0" width="1024" height="1024"/>
+<use class="h h1 one" href="#g-flash" x="275.0" y="485.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h3 one" href="#g-he" x="317.0" y="589.0" width="16.0" height="16.0"><title>1× HEs</title></use><use class="h h2 one" href="#g-molotov" x="318.0" y="519.0" width="16.0" height="16.0"><title>1× Molotovs</title></use><use class="h h1 one" href="#g-flash" x="269.0" y="529.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h1 one" href="#g-flash" x="747.0" y="477.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h2 one" href="#g-molotov" x="564.0" y="405.0" width="16.0" height="16.0"><title>1× Molotovs</title></use><use class="h h0 one" href="#g-smoke" x="792.0" y="475.0" width="16.0" height="16.0"><title>1× Smokes</title></use><use class="h h1 one" href="#g-flash" x="766.0" y="463.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h2 one" href="#g-molotov" x="811.0" y="426.0" width="16.0" height="16.0"><title>1× Molotovs</title></use><use class="h h3 one" href="#g-he" x="842.0" y="346.0" width="16.0" height="16.0"><title>1× HEs</title></use><use class="h h1 one" href="#g-flash" x="592.0" y="369.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h0 one" href="#g-smoke" x="577.0" y="533.0" width="16.0" height="16.0"><title>1× Smokes</title></use><use class="h h1 one" href="#g-flash" x="573.0" y="565.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h3 one" href="#g-he" x="743.0" y="463.0" width="16.0" height="16.0"><title>1× HEs</title></use><use class="h h3 one" href="#g-he" x="699.0" y="562.0" width="16.0" height="16.0"><title>1× HEs</title></use><use class="h h3" href="#g-he" x="766.5" y="458.5" width="23.0" height="23.0"><title>2× HEs</title></use><use class="h h0" href="#g-smoke" x="677.5" y="651.5" width="23.0" height="23.0"><title>2× Smokes</title></use><use class="h h2" href="#g-molotov" x="716.45" y="456.45" width="27.1" height="27.1"><title>3× Molotovs</title></use><text class="hn h2" x="740.298" y="461.328">3</text><use class="h h2" href="#g-molotov" x="768.15" y="455.15" width="35.7" height="35.7"><title>7× Molotovs</title></use><text class="hn h2" x="799.566" y="461.576">7</text><use class="h h0" href="#g-smoke" x="770.35" y="449.35" width="39.3" height="39.3"><title>10× Smokes</title></use><text class="hn h0" x="804.934" y="456.424">10</text>        </svg>
+        <figcaption class="muted small">Onde as granadas caem (cada ponto é uma granada).</figcaption>
+      </figure>
+    </div>
+    </div>
+  </div>
+  <div class="sig-map" data-sig-panel="ancient" hidden>
+    <div class="sig-cols">
+    <div class="sig-col">
+      <h3><span class="badge side-T">TR</span> 12 rounds · 20 granadas</h3>
+      <div class="mix" title="Mix de granadas"><span class="mix-smoke" style="width: 20.0%">20%</span><span class="mix-flash" style="width: 20.0%">20%</span><span class="mix-molotov" style="width: 35.0%">35%</span><span class="mix-he" style="width: 25.0%">25%</span></div>
+      <div class="mix-legend muted small"><span><i class="dot-nade type-smoke"></i>Smokes</span><span><i class="dot-nade type-flash"></i>Flashes</span><span><i class="dot-nade type-molotov"></i>Molotovs</span><span><i class="dot-nade type-he"></i>HEs</span></div>
+      <table class="sig-table">
+        <thead><tr><th></th><th>rdnzao</th><th>Média dos jogadores</th></tr></thead>
+        <tbody>
+          <tr><td>Granadas por round</td><td>1,7 <span class="down" title="comparado com a média dos times">▼</span></td><td>2,4</td></tr>
+          <tr class="sub"><td>Smokes por round</td><td>0,33 <span class="down" title="comparado com a média dos times">▼</span></td><td>0,75</td></tr>
+          <tr class="sub"><td>Flashes por round</td><td>0,33 <span class="down" title="comparado com a média dos times">▼</span></td><td>0,76</td></tr>
+          <tr class="sub"><td>Molotovs por round</td><td>0,58</td><td>0,60</td></tr>
+          <tr class="sub"><td>HEs por round</td><td>0,42 <span class="up" title="comparado com a média dos times">▲</span></td><td>0,29</td></tr>
+          <tr><td>Inimigos cegados por flash</td><td>1,25 <span class="up" title="comparado com a média dos times">▲</span></td><td>0,89</td></tr>
+          <tr><td>Flashes que cegam o próprio time (≥1s)</td><td>0%</td><td>33%</td></tr>
+          <tr><td>Kills com granada a cada 10 rounds</td><td>0,0 <span class="down" title="comparado com a média dos times">▼</span></td><td>0,1</td></tr>
+          <tr><td>Tempo mediano do lançamento (round)</td><td>0:15</td><td>0:15</td></tr>
+        </tbody>
+      </table>
+      <figure class="heat">
+        <svg viewBox="0 0 1024 1024" role="img" aria-label="Onde as granadas caem · Ancient TR">
+          <image href="/static/radars/ancient.webp" x="0" y="0" width="1024" height="1024"/>
+<use class="h h0 one" href="#g-smoke" x="404.0" y="468.0" width="16.0" height="16.0"><title>1× Smokes</title></use><use class="h h2 one" href="#g-molotov" x="543.0" y="472.0" width="16.0" height="16.0"><title>1× Molotovs</title></use><use class="h h1 one" href="#g-flash" x="421.0" y="593.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h0 one" href="#g-smoke" x="577.0" y="281.0" width="16.0" height="16.0"><title>1× Smokes</title></use><use class="h h0 one" href="#g-smoke" x="838.0" y="530.0" width="16.0" height="16.0"><title>1× Smokes</title></use><use class="h h1 one" href="#g-flash" x="868.0" y="492.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h0 one" href="#g-smoke" x="472.0" y="364.0" width="16.0" height="16.0"><title>1× Smokes</title></use><use class="h h1 one" href="#g-flash" x="393.0" y="468.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h1 one" href="#g-flash" x="358.0" y="582.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h2" href="#g-molotov" x="550.5" y="458.5" width="23.0" height="23.0"><title>2× Molotovs</title></use><use class="h h2" href="#g-molotov" x="477.5" y="484.5" width="23.0" height="23.0"><title>2× Molotovs</title></use><use class="h h2" href="#g-molotov" x="281.5" y="454.5" width="23.0" height="23.0"><title>2× Molotovs</title></use><use class="h h3" href="#g-he" x="350.5" y="589.5" width="23.0" height="23.0"><title>2× HEs</title></use><use class="h h3" href="#g-he" x="475.45" y="476.45" width="27.1" height="27.1"><title>3× HEs</title></use><text class="hn h3" x="499.298" y="481.328">3</text>        </svg>
+        <figcaption class="muted small">Onde as granadas caem (cada ponto é uma granada).</figcaption>
+      </figure>
+    </div>
+    <div class="sig-col">
+      <h3><span class="badge side-CT">CT</span> 4 rounds · 5 granadas</h3>
+      <div class="mix" title="Mix de granadas"><span class="mix-smoke" style="width: 20.0%">20%</span><span class="mix-flash" style="width: 20.0%">20%</span><span class="mix-molotov" style="width: 20.0%">20%</span><span class="mix-he" style="width: 40.0%">40%</span></div>
+      <div class="mix-legend muted small"><span><i class="dot-nade type-smoke"></i>Smokes</span><span><i class="dot-nade type-flash"></i>Flashes</span><span><i class="dot-nade type-molotov"></i>Molotovs</span><span><i class="dot-nade type-he"></i>HEs</span></div>
+      <table class="sig-table">
+        <thead><tr><th></th><th>rdnzao</th><th>Média dos jogadores</th></tr></thead>
+        <tbody>
+          <tr><td>Granadas por round</td><td>1,2 <span class="down" title="comparado com a média dos times">▼</span></td><td>2,3</td></tr>
+          <tr class="sub"><td>Smokes por round</td><td>0,25 <span class="down" title="comparado com a média dos times">▼</span></td><td>0,63</td></tr>
+          <tr class="sub"><td>Flashes por round</td><td>0,25 <span class="down" title="comparado com a média dos times">▼</span></td><td>0,58</td></tr>
+          <tr class="sub"><td>Molotovs por round</td><td>0,25 <span class="down" title="comparado com a média dos times">▼</span></td><td>0,55</td></tr>
+          <tr class="sub"><td>HEs por round</td><td>0,50</td><td>0,58</td></tr>
+          <tr><td>Inimigos cegados por flash</td><td>2,00 <span class="up" title="comparado com a média dos times">▲</span></td><td>0,98</td></tr>
+          <tr><td>Flashes que cegam o próprio time (≥1s)</td><td>100%</td><td>27%</td></tr>
+          <tr><td>Kills com granada a cada 10 rounds</td><td>0,0 <span class="down" title="comparado com a média dos times">▼</span></td><td>0,0</td></tr>
+          <tr><td>Tempo mediano do lançamento (round)</td><td>0:09</td><td>0:10</td></tr>
+        </tbody>
+      </table>
+      <figure class="heat">
+        <svg viewBox="0 0 1024 1024" role="img" aria-label="Onde as granadas caem · Ancient CT">
+          <image href="/static/radars/ancient.webp" x="0" y="0" width="1024" height="1024"/>
+<use class="h h3 one" href="#g-he" x="701.0" y="595.0" width="16.0" height="16.0"><title>1× HEs</title></use><use class="h h1 one" href="#g-flash" x="401.0" y="575.0" width="16.0" height="16.0"><title>1× Flashes</title></use><use class="h h2 one" href="#g-molotov" x="845.0" y="511.0" width="16.0" height="16.0"><title>1× Molotovs</title></use><use class="h h3 one" href="#g-he" x="822.0" y="535.0" width="16.0" height="16.0"><title>1× HEs</title></use><use class="h h0 one" href="#g-smoke" x="830.0" y="505.0" width="16.0" height="16.0"><title>1× Smokes</title></use>        </svg>
+        <figcaption class="muted small">Onde as granadas caem (cada ponto é uma granada).</figcaption>
+      </figure>
+    </div>
+    </div>
+  </div>
+  <div class="heat-toggles small">Mostrar no mapa: <label><input type="checkbox" data-heat="0" checked> Smokes</label><label><input type="checkbox" data-heat="1" checked> Flashes</label><label><input type="checkbox" data-heat="2" checked> Molotovs</label><label><input type="checkbox" data-heat="3" checked> HEs</label></div>
+</section><script>
+(function () {
+  var sec = document.getElementById("assinatura"); if (!sec) return;
+  sec.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-sig]"); if (!b) return;
+    sec.querySelectorAll("[data-sig]").forEach(function (x) { x.classList.toggle("on", x === b); });
+    sec.querySelectorAll("[data-sig-panel]").forEach(function (p) { p.hidden = p.dataset.sigPanel !== b.dataset.sig; });
+  });
+  sec.addEventListener("change", function (e) {
+    var c = e.target.closest("[data-heat]"); if (!c) return;
+    sec.classList.toggle("hide-h" + c.dataset.heat, !c.checked);
+  });
+})();
+</script>
+
+<div class="map-pick" data-map-pick role="group" aria-label="Mapas">
+  <span class="muted small">Mapas:</span>
+<label class="ov-tg"><input type="checkbox" data-mp="ancient" checked> Ancient <span class="muted">2</span></label><label class="ov-tg"><input type="checkbox" data-mp="anubis" checked> Anubis <span class="muted">3</span></label>  <button type="button" class="btn small" data-mp-all>Todos</button>
+</div>
+<section data-mp-group="ancient">
+  <h2 class="sec"><a href="/pt/ancient/">Ancient</a> <span class="muted">· 2 lineups</span></h2>
+  <div class="cards"><a class="card" href="/pt/ancient/molotov-mid-from-outside-t/" data-id="molotov-mid-from-outside-t"
+   data-type="molotov" data-side="T" data-area="Middle" data-map="ancient"
+   data-teams="dendele eternal-fire furia fut g2 heroic lynn-vision-gaming magic mouz ninjas-in-pyjamas parivision spirit" data-players="coolio doc donk dziugss fl1t heavygod hunter kscerato kvem masval nertz nilo rdnzao sh1ro sjuush spinx starry susp xelex xfl0ud xkacpersky yekindar zont1x"
+   data-count="46" data-eff="0.0">
+  <svg class="radar" viewBox="296.2 373.5 334.8 334.8" role="img" aria-label="Trajetória: Molotov Meio (de Fora)">
+  <image href="/static/radars/ancient.webp" x="0" y="0" width="1024" height="1024"/>
+  <g class="places" font-size="11.2"><text x="482.6" y="519.8">Meio</text></g>
+  <circle class="land land-molotov" cx="560.2" cy="470.5" r="24.0"/>
+  <path class="traj traj-molotov" d="M366.2,611.4 L375.6,604.6 L385.0,598.0 L394.4,591.2 L403.8,584.4 L413.2,577.6 L422.6,570.8 L432.0,564.0 L441.4,557.2 L450.8,550.4 L460.2,543.6 L469.4,536.8 L478.8,530.2 L488.2,523.4 L497.6,516.6 L507.0,509.8 L516.4,503.0 L525.8,496.2 L535.2,489.4 L544.6,482.6 L554.0,475.8 L561.0,470.8"/>
+  <line class="aim" x1="367.3" y1="610.2" x2="395.0" y2="590.4"/>
+  <circle class="spot side-T" cx="367.3" cy="610.2" r="7"/>
+</svg>
+  <div class="card-body">
+    <div class="card-badges"><span class="badge type-molotov">Molotov</span><span class="badge side-T">TR</span><span class="badge video">▶ vídeo</span><span class="badge">8 variações</span></div>
+    <h3>Molotov Meio (de Fora)</h3>
+    <p class="muted">2 usos</p>
+  </div>
+</a><a class="card" href="/pt/ancient/smoke-alley-from-mid-t/" data-id="smoke-alley-from-mid-t"
+   data-type="smoke" data-side="T" data-area="Alley" data-map="ancient"
+   data-teams="dendele magic spirit" data-players="magixx maxxkor rdnzao tenzy zont1x"
+   data-count="6" data-eff="-1">
+  <svg class="radar" viewBox="388.5 216.4 307.2 307.2" role="img" aria-label="Trajetória: Smoke Beco (de Meio)">
+  <image href="/static/radars/ancient.webp" x="0" y="0" width="1024" height="1024"/>
+  <g class="places" font-size="10.2"><text x="499.4" y="282.8">Casa</text><text x="486.0" y="407.8">Top Mid</text></g>
+  <circle class="land land-smoke" cx="591.7" cy="289.2" r="29.0"/>
+  <path class="traj traj-smoke" d="M470.4,453.6 L475.0,449.6 L479.6,445.6 L484.2,441.6 L489.0,437.6 L493.6,433.6 L498.2,429.6 L502.8,425.8 L507.4,421.8 L512.2,417.8 L516.8,413.8 L521.4,409.8 L526.0,405.8 L530.6,401.8 L535.2,398.0 L540.0,394.0 L544.6,390.0 L549.2,386.0 L553.8,382.0 L558.4,378.0 L563.0,374.0 L567.8,370.0 L572.4,366.2 L577.0,362.2 L581.6,358.2 L586.2,354.2 L591.0,350.2 L595.6,346.2 L600.2,342.2 L604.8,338.2 L609.4,334.4 L614.0,330.4 L614.2,327.8 L611.8,326.0 L609.6,324.2 L607.4,322.4 L605.0,320.6 L602.8,318.8 L600.6,317.0 L598.2,315.2 L596.0,313.4 L593.8,311.6 L591.4,310.0 L589.2,308.2 L588.4,307.0 L588.4,306.2 L588.4,305.4 L588.4,304.6 L588.4,303.8 L588.4,303.0 L588.4,302.2 L588.2,301.4 L588.2,300.6 L588.2,299.8 L588.2,299.0 L588.2,298.2 L588.2,297.4 L588.2,296.6 L588.2,295.8 L588.2,294.8 L588.2,294.4 L588.4,294.0 L588.6,293.6 L588.8,293.2 L589.0,292.8 L589.2,292.4 L589.4,292.0 L589.4,291.6 L589.6,291.2 L589.8,290.8 L590.0,290.4 L590.2,290.0 L590.4,289.6 L590.4,289.2 L590.6,288.8 L590.8,288.4 L591.0,288.2 L591.2,287.8 L591.4,287.4 L591.6,287.0 L591.6,286.6 L591.8,286.6 L591.8,286.6 L591.8,286.4 L592.0,286.4 L592.0,286.4 L592.0,286.4 L592.2,286.4 L592.2,286.6 L592.2,286.6 L592.4,286.6 L592.4,286.8 L592.4,286.8 L592.6,287.0 L592.6,287.0 L592.6,287.0 L592.6,287.2 L592.6,287.2"/>
+  <line class="aim" x1="469.9" y1="453.5" x2="495.9" y2="431.6"/>
+  <circle class="spot side-T" cx="469.9" cy="453.5" r="7"/>
+</svg>
+  <div class="card-body">
+    <div class="card-badges"><span class="badge type-smoke">Smoke</span><span class="badge side-T">TR</span><span class="badge video">▶ vídeo</span></div>
+    <h3>Smoke Beco (de Meio)</h3>
+    <p class="muted">1 uso</p>
+  </div>
+</a></div>
+</section>
+<section data-mp-group="anubis">
+  <h2 class="sec"><a href="/pt/anubis/">Anubis</a> <span class="muted">· 3 lineups</span></h2>
+  <div class="cards"><a class="card" href="/pt/anubis/molotov-canal-from-main-ct/" data-id="molotov-canal-from-main-ct"
+   data-type="molotov" data-side="CT" data-area="Canal" data-map="anubis"
+   data-teams="dendele" data-players="rdnzao"
+   data-count="3" data-eff="0.0">
+  <svg class="radar" viewBox="659.5 304.2 261.1 261.1" role="img" aria-label="Trajetória: Molotov Agua (de Mercado)">
+  <image href="/static/radars/anubis.webp" x="0" y="0" width="1024" height="1024"/>
+  <g class="places" font-size="8.7"><text x="848.1" y="417.2">Mercado</text><text x="706.3" y="358.4">Ligação</text></g>
+  <circle class="land land-molotov" cx="729.6" cy="469.9" r="23.0"/>
+  <path class="traj traj-molotov" d="M845.0,391.2 L845.8,402.9 L846.7,414.8 L847.5,426.4 L848.3,438.1 L849.0,449.8 L849.8,461.5 L850.6,473.2 L848.1,478.4 L842.7,478.0 L837.5,477.6 L832.2,477.2 L827.0,476.8 L821.6,476.4 L816.5,476.2 L811.1,475.9 L805.9,475.5 L800.6,475.1 L795.4,474.7 L790.0,474.3 L784.9,473.9 L779.5,473.8 L774.3,473.4 L769.0,473.0 L763.8,472.6 L758.4,472.2 L753.3,471.8 L747.9,471.5 L742.7,471.3 L737.4,470.9 L732.2,470.5 L729.5,470.3"/>
+  <line class="aim" x1="845.0" y1="391.3" x2="847.4" y2="425.2"/>
+  <circle class="spot side-CT" cx="845.0" cy="391.3" r="7"/>
+</svg>
+  <div class="card-body">
+    <div class="card-badges"><span class="badge type-molotov">Molotov</span><span class="badge side-CT">CT</span><span class="badge">jump throw</span></div>
+    <h3>Molotov Agua (de Mercado)</h3>
+    <p class="muted">3 usos</p>
+  </div>
+</a><a class="card" href="/pt/anubis/smoke-t-stairs-from-ct-upper-ct/" data-id="smoke-t-stairs-from-ct-upper-ct"
+   data-type="smoke" data-side="CT" data-area="TStairs" data-map="anubis"
+   data-teams="dendele eternal-fire falcons g2" data-players="hunter niko rdnzao regali"
+   data-count="7" data-eff="-1">
+  <svg class="radar" viewBox="283.4 150.8 582.3 582.3" role="img" aria-label="Trajetória: Smoke Escada TR (de CT)">
+  <image href="/static/radars/anubis.webp" x="0" y="0" width="1024" height="1024"/>
+  <g class="places" font-size="19.4"><text x="689.5" y="583.3">Agua</text><text x="770.3" y="280.7">Bomb A</text><text x="575.9" y="411.7">Meio/Liga</text><text x="508.8" y="661.3">Meio TR</text><text x="439.3" y="235.8">CT</text><text x="484.5" y="391.0">Tumba/Meio</text><text x="706.3" y="358.4">Ligação</text><text x="687.9" y="246.9">Ceu</text><text x="577.6" y="543.7">Portas do Meio</text><text x="408.0" y="589.7">Rato</text><text x="398.9" y="501.3">Insani/Altar</text><text x="373.0" y="325.3">Túnel do CT</text><text x="645.2" y="263.2">Escada do Túnel</text><text x="359.2" y="427.8">Tumba</text></g>
+  <circle class="land land-smoke" cx="688.4" cy="663.1" r="27.8"/>
+  <path class="traj traj-smoke" d="M460.7,220.9 L463.2,225.9 L465.9,231.0 L468.6,236.0 L471.1,241.2 L473.8,246.2 L476.2,251.3 L478.9,256.3 L481.6,261.5 L484.1,266.5 L486.8,271.6 L489.5,276.6 L492.0,281.8 L494.6,287.0 L497.3,292.0 L499.8,297.1 L502.5,302.1 L505.2,307.3 L507.7,312.3 L510.3,317.4 L513.0,322.4 L515.5,327.6 L518.2,332.6 L520.7,337.7 L523.4,342.7 L526.1,347.9 L528.5,352.9 L531.2,358.0 L533.9,363.0 L536.4,368.2 L539.1,373.2 L541.8,378.4 L544.3,383.3 L546.9,388.5 L549.6,393.5 L552.1,398.7 L554.8,403.8 L557.5,408.8 L560.0,414.0 L562.6,419.0 L565.1,424.1 L567.8,429.1 L570.5,434.3 L573.0,439.3 L575.7,444.4 L578.4,449.4 L580.8,454.6 L583.5,459.6 L586.2,464.8 L588.7,469.7 L591.4,474.9 L594.1,479.9 L596.6,485.1 L599.2,490.0 L601.9,495.2 L604.4,500.2 L607.1,505.4 L609.6,510.5 L612.3,515.5 L614.9,520.7 L617.4,525.7 L620.1,530.8 L622.8,535.8 L625.3,541.0 L628.0,546.0 L630.7,551.1 L633.1,556.1 L635.8,561.3 L638.5,566.3 L641.0,571.5 L643.7,576.4 L646.4,581.6 L648.9,586.6 L651.5,591.8 L654.2,596.7 L656.7,601.9 L659.4,606.9 L661.9,612.1 L664.6,617.2 L667.2,622.2 L669.7,627.4 L671.1,629.9 L671.8,631.4 L672.6,632.8 L673.4,634.1 L674.1,635.6 L674.9,637.0 L675.5,638.5 L676.2,639.8 L677.0,641.4 L677.8,642.7 L678.5,644.3 L679.3,645.6 L679.9,647.1 L680.7,648.5 L681.4,650.0 L682.2,651.3 L683.0,652.7 L683.7,654.2 L684.3,655.6 L685.1,657.1 L685.4,657.9 L685.8,658.4 L686.2,659.2 L686.6,659.8 L686.8,660.3 L687.2,661.1 L687.5,661.7 L687.7,662.1 L687.9,662.5 L687.9,662.6 L688.1,662.8 L688.1,662.8"/>
+  <line class="aim" x1="460.7" y1="220.8" x2="476.2" y2="251.1"/>
+  <circle class="spot side-CT" cx="460.7" cy="220.8" r="7"/>
+</svg>
+  <div class="card-body">
+    <div class="card-badges"><span class="badge type-smoke">Smoke</span><span class="badge side-CT">CT</span><span class="badge">jump throw</span><span class="badge video">▶ vídeo</span><span class="badge">2 variações</span></div>
+    <h3>Smoke Escada TR (de CT)</h3>
+    <p class="muted">2 usos</p>
+  </div>
+</a><a class="card" href="/pt/anubis/molotov-mid-from-t-upper-t/" data-id="molotov-mid-from-t-upper-t"
+   data-type="molotov" data-side="T" data-area="Middle" data-map="anubis"
+   data-teams="dendele eternal-fire" data-players="mistem rdnzao"
+   data-count="3" data-eff="0.0">
+  <svg class="radar" viewBox="564.8 306.1 296.7 296.7" role="img" aria-label="Trajetória: Molotov Meio/Liga (de Madeira)">
+  <image href="/static/radars/anubis.webp" x="0" y="0" width="1024" height="1024"/>
+  <g class="places" font-size="9.9"><text x="706.3" y="358.4">Ligação</text></g>
+  <circle class="land land-molotov" cx="642.7" cy="387.6" r="23.0"/>
+  <path class="traj traj-molotov" d="M784.5,532.8 L778.0,523.6 L771.3,514.2 L764.8,505.0 L758.0,495.8 L751.5,486.4 L744.8,477.2 L738.3,468.0 L731.6,458.8 L725.1,449.4 L718.4,440.2 L711.9,431.0 L705.2,421.8 L698.7,412.5 L692.0,403.3 L685.4,394.1 L678.7,384.9 L672.4,376.1 L669.3,380.3 L666.3,384.3 L663.4,388.5 L660.3,392.7 L657.5,396.7 L654.4,401.0 L652.5,401.5 L651.1,399.6 L649.8,397.9 L648.5,396.0 L647.1,394.1 L645.8,392.1 L644.4,390.4 L643.1,388.5 L641.8,386.6"/>
+  <line class="aim" x1="784.3" y1="532.8" x2="764.6" y2="505.1"/>
+  <circle class="spot side-T" cx="784.3" cy="532.8" r="7"/>
+</svg>
+  <div class="card-body">
+    <div class="card-badges"><span class="badge type-molotov">Molotov</span><span class="badge side-T">TR</span></div>
+    <h3>Molotov Meio/Liga (de Madeira)</h3>
+    <p class="muted">2 usos</p>
+  </div>
+</a></div>
+</section>
+<script>
+(function () { // back button: always to the previous page (home if there is none); placed right under the breadcrumbs
+  var b = document.getElementById("backBtn"); if (!b) return;
+  var c = document.querySelector("main.content .crumbs"); if (c) c.insertAdjacentElement("afterend", b);
+  b.addEventListener("click", function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } });
+})();
+</script>
+  </main>
+</div>
+<footer class="foot">
+  <div class="foot-in">
+<nav class="foot-social" aria-label="Siga @pronadescs"><span class="muted">Siga @pronadescs</span>
+<a class="soc soc-youtube" href="https://www.youtube.com/@pronadescs" target="_blank" rel="noopener me" title="YouTube @pronadescs" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a><a class="soc soc-instagram" href="https://www.instagram.com/pronades.cs" target="_blank" rel="noopener me" title="Instagram @pronades.cs" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg></a><a class="soc soc-tiktok" href="https://www.tiktok.com/@pronadescs" target="_blank" rel="noopener me" title="TikTok @pronadescs" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.4a3 3 0 1 1-2.6-3V9a6.4 6.4 0 1 0 6 6.4V8.6a8 8 0 0 0 4.4 1.4V6.6a4.6 4.6 0 0 1-4.4-4.6z"/></svg></a>    </nav>    <p>Dados extraídos das demos oficiais das partidas. Demos: <a href="https://www.hltv.org/" rel="noopener" target="_blank">HLTV.org</a>.</p>
+    <p>Projeto de fãs, gratuito. Não afiliado à Valve, HLTV, aos times ou aos organizadores dos torneios. Counter-Strike é marca da Valve Corporation.</p>
+    <p><a href="/pt/sobre/">Sobre e créditos</a> · atualizado em 2026-11-24</p>
+  </div>
+</footer>
+<div class="promo" id="promo" hidden data-start="2026-11-22T00:00:00-03:00" data-end="2026-12-13T23:59:59-03:00">
+  <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoT">
+    <button type="button" class="promo-x" data-promo-close aria-label="Fechar">✕</button>
+    <div class="promo-out">
+      <h2 id="promoT">🏆 Premium grátis no PGL Major Singapore 2026!</h2>
+      <p>Durante o PGL Major Singapore, quem entrar na sua conta no Pronades ganha o <b>Premium liberado</b>. Isso inclui as jogadas dos times com replay 2D, execuções completas, táticas, Meta Grenades, plano de treino e Comparar minha demo.</p>
+      <p>É só fazer login com <b>Steam, FACEIT ou Google</b>. Já está valendo, até <b>13/12</b>, o dia da grande final.</p>
+      <div class="promo-btns"><a class="btn cta" href="/pt/conta/?next=/pt/jogador/rdnzao/">Fazer Login e ativar o Premium</a>
+        <button type="button" class="btn" data-promo-close>Agora não</button></div>
+    </div>
+    <div class="promo-in" hidden>
+      <h2>🏆 Seu Premium está liberado!</h2>
+      <p>Durante o PGL Major Singapore 2026 você tem acesso a toda a Área Premium até <b>13/12</b>. Bom Major! 🔥</p>
+      <div class="promo-btns"><a class="btn cta" href="/pt/premium/">♛ Ver Área Premium</a>
+        <button type="button" class="btn" data-promo-close>Fechar</button></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById("promo"), KEY = "promo:major-sg-2026", now = Date.now();
+  if (!box || now < Date.parse(box.dataset.start) || now > Date.parse(box.dataset.end)) return;
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  if (/\/(conta|account)\//.test(location.pathname)) return;   // not over the sign-in page itself
+  var shown = false;
+  function close() { box.hidden = true; document.body.classList.remove("promo-open"); try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
+  document.addEventListener("pn:me", function (e) {
+    if (shown) return; shown = true;
+    var signed = !!e.detail;
+    box.querySelector(".promo-out").hidden = signed;
+    box.querySelector(".promo-in").hidden = !signed;
+    setTimeout(function () { box.hidden = false; document.body.classList.add("promo-open"); }, 600);
+  });
+  box.addEventListener("click", function (e) {
+    if (e.target === box || e.target.closest("[data-promo-close]")) close();
+    else if (e.target.closest("a")) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
+})();
+</script>
+<script src="/static/app.js?v=7dbafbbb28" defer></script>
+<script src="/static/accounts.js?v=f84db4c60f" defer></script>
+<script src="/static/video.js?v=58a69c88b1" defer></script>
+<script src="/static/react.js?v=ba1c25c1ad" defer></script>
+<script>
+/* "show 10 more": reveals the next 10 hidden [data-more-item] siblings of the button; hides itself when none are left.
+   The page's own entry (e.g. this player in the menu) is never hidden */
+document.querySelectorAll("[data-more-item][aria-current]").forEach(function (a) { a.hidden = false; });
+/* "show less" (user's ask 2026-11-24): folds the list back to the first 10 */
+document.addEventListener("click", function (ev) {
+  var b = ev.target.closest("[data-show-more]"), l = ev.target.closest("[data-show-less]");
+  if (!b && !l) return;
+  var box = (b || l).parentNode, more = box.querySelector(":scope > [data-show-more]"), less = box.querySelector(":scope > [data-show-less]");
+  if (b) {
+    var left = box.querySelectorAll(":scope > [data-more-item][hidden]");
+    for (var i = 0; i < left.length && i < 10; i++) left[i].hidden = false;
+    if (left.length <= 10) b.hidden = true;
+    if (less) less.hidden = false;
+  } else {
+    box.querySelectorAll(":scope > [data-more-item]:not([aria-current])").forEach(function (a) { a.hidden = true; });
+    l.hidden = true;
+    if (more) more.hidden = false;
+  }
+});
+</script>
+</body>
+</html>
