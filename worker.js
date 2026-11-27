@@ -292,14 +292,22 @@ async function faceitData(env, fid) {
   // FACEIT refuses bursts (429): retry a couple of times, and fetch the match stats a few at a time
   const api = async (p) => {
     for (let i = 0; i < 3; i++) {
-      const r = await fetch(`https://open.faceit.com/data/v4${p}`, { headers: { authorization: `Bearer ${env.FACEIT_API_KEY}` } }).catch(() => null);
+      let r = null, err = null;
+      try {
+        r = await fetch(`https://open.faceit.com/data/v4${p}`, { headers: { authorization: `Bearer ${env.FACEIT_API_KEY}`,
+          accept: "application/json", "user-agent": "Pronades/1.0 (+https://pronades.com.br)" } });
+      } catch (e) { err = e && e.message; }
       if (r && r.ok) return r.json().catch(() => null);
+      // log why (status + start of the body) so the Worker logs show what FACEIT answered
+      const body = r ? (await r.text().catch(() => "")).slice(0, 200) : "";
+      console.warn(`FACEIT ${p.split("?")[0].replace(fid, "<id>")} try ${i + 1}: ${r ? r.status : "fetch error"} ${err || body}`);
       if (r && r.status !== 429 && r.status < 500) return null;  // 404 etc.: no point retrying
       await new Promise((ok) => setTimeout(ok, 400 * (i + 1)));
     }
     return null;
   };
   const [player, stats, hist] = await Promise.all([api(`/players/${fid}`), api(`/players/${fid}/stats/cs2`), api(`/players/${fid}/history?game=cs2&limit=10`)]);
+  if (!player) return null;   // FACEIT didn't answer: don't cache an empty profile, let the page show an error and retry
   const items = (hist && hist.items) || [];
   const statsOf = new Array(items.length).fill(null);
   for (let i = 0; i < items.length; i += 3) {
@@ -570,7 +578,8 @@ async function api(req, env, url) {
     const u = await env.USERS.get(`user:${sub}`, "json");
     if (!u || !u.faceit) return json({ error: "faceit not linked", faceit_login: faceitReady(env) }, 404);
     if (!env.FACEIT_API_KEY) return json({ error: "not configured" }, 503);
-    return json({ faceit: await faceitData(env, u.faceit.id) });
+    const fd = await faceitData(env, u.faceit.id);
+    return fd ? json({ faceit: fd }) : json({ error: "faceit unavailable" }, 502);
   }
   const m = url.pathname.match(/^\/api\/data\/([a-z]+)$/);
   if (m && DATA_KEYS.has(m[1])) {
