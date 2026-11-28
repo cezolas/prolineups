@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrada B da Wildcard · Cache · Pronades</title>
+<meta name="description" content="Entrada B da Wildcard na Cache: 11 rounds em replay 2D, com as granadas usadas e por onde entram.">
+<link rel="canonical" href="https://pronades.com.br/pt/cache/jogadas/wildcard-b/">
+<link rel="alternate" hreflang="pt" href="https://pronades.com.br/pt/cache/jogadas/wildcard-b/">
+<link rel="alternate" hreflang="en" href="https://pronades.com.br/en/cache/plays/wildcard-b/">
+<link rel="alternate" hreflang="x-default" href="https://pronades.com.br/pt/cache/jogadas/wildcard-b/">
+<meta property="og:title" content="Entrada B da Wildcard · Cache">
+<meta property="og:description" content="Entrada B da Wildcard na Cache: 11 rounds em replay 2D, com as granadas usadas e por onde entram.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pronades.com.br/static/og-pt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Pronades">
+<meta name="theme-color" content="#0b0f15">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap">
+<script>/* one address: www and the old workers.dev address go to the main domain */
+(function () { var h = location.hostname, main = "pronades.com.br";
+  if (h !== main && h !== "localhost" && h !== "127.0.0.1" && (h === "www." + main || /\.workers\.dev$/.test(h)))
+    location.replace("https://" + main + location.pathname + location.search + location.hash); })();</script>
+<script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+  if (localStorage.getItem("sideOff") && matchMedia("(min-width: 961px)").matches) document.documentElement.classList.add("side-off"); } catch (e) {}</script>
+<link rel="icon" href="/static/favicon.svg?v=714ec3503f" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css?v=6b9147221f">
+<script>window.I18N = {"copied": "Copiado!", "dec": ",", "kinds": {"jogador": "jogador", "lineup": "lineup", "mapa": "mapa", "time": "time", "torneio": "torneio"}, "lineup_1": "lineup", "lineup_n": "lineups", "no_results": "Nada encontrado.", "open": "Abrir", "plant_after": "plant +{s}s", "plant_in": "plant em {s}s", "report_fail": "N\u00e3o deu para enviar agora, tente mais tarde.", "report_limit": "Voc\u00ea j\u00e1 enviou v\u00e1rios reports hoje.", "report_thanks": "Obrigado! Vamos revisar.", "throws_in": "lan\u00e7a em {s}s", "v_back": "Voltar 2 segundos", "v_frame_back": "Quadro anterior", "v_frame_fwd": "Pr\u00f3ximo quadro", "v_fwd": "Avan\u00e7ar 2 segundos", "v_play": "Reproduzir / pausar"}; window.LANG = "pt";</script>
+</head>
+<body class="">
+<header class="top">
+  <div class="top-in">
+    <button class="menu-btn" id="menuBtn" aria-label="Mostrar ou ocultar o menu" aria-controls="side" aria-expanded="false">☰</button>
+    <a class="logo wordmark" href="/pt/" aria-label="Pronades">Pro<span>nades</span><img class="he-buddy" src="/static/brand/he-buddy.svg?v=714ec3503f" alt="" width="22" height="22"></a>
+    <div class="search">
+      <input id="q" type="search" placeholder="Buscar mapa, jogador, time, smoke…" autocomplete="off" aria-label="Buscar">
+      <div id="results" class="results" hidden></div>
+    </div>
+    <a class="premium-btn" href="/pt/modo-partida/" title="Modo partida"><span aria-hidden="true">📱</span><span class="pb-l">Modo partida</span></a>
+    <nav class="langs" aria-label="Idioma">
+<a href="/pt/cache/jogadas/wildcard-b/" hreflang="pt" lang="pt" aria-current="true" title="Português" aria-label="Português"><img class="lang-flag" src="/static/flags/br.svg?v=17969b5ac0" alt="Português" width="24" height="18"></a><a href="/en/cache/plays/wildcard-b/" hreflang="en" lang="en" title="English" aria-label="English"><img class="lang-flag" src="/static/flags/gb.svg?v=161ee20a0a" alt="English" width="24" height="18"></a>    </nav>
+    <a class="login-btn" id="loginBtn" href="/pt/conta/" data-account="conta" hidden>Entrar</a>
+    <div class="me-wrap">
+      <a class="me-btn" id="meBtn" href="/pt/conta/" hidden aria-label="Minha conta" aria-haspopup="menu" aria-expanded="false" aria-controls="meMenu"><img alt="" width="28" height="28" referrerpolicy="no-referrer" hidden><span>Conta</span><span class="me-caret" aria-hidden="true">▾</span></a>
+      <div class="me-menu" id="meMenu" role="menu" hidden>
+        <div class="me-head"><b id="meName"></b><span class="muted small" id="meMail"></span><span class="me-plan" id="mePlan" data-free="Plano Gratuito" data-premium="♛ Premium"></span></div>
+        <a role="menuitem" href="/pt/conta/">👤 Minha conta</a>
+        <a role="menuitem" href="/pt/minha-faceit/">◉ Minha FACEIT</a>
+        <a role="menuitem" href="/pt/minha-steam/">◎ Minha Steam</a>
+        <a role="menuitem" href="/pt/minhas-taticas/">★ Minhas táticas</a>
+        <a role="menuitem" href="/pt/premium/">♛ Área Premium</a>
+        <a role="menuitem" href="https://prolineups-admin.cezolas.workers.dev" id="meAdmin" class="me-admin" target="_blank" rel="noopener" hidden>⚙ Painel Admin</a>
+        <div class="me-sep"></div>
+        <a role="menuitem" class="me-out" href="/auth/logout?lang=pt">⎋ Sair</a>
+      </div>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar modo claro/escuro" title="Alternar modo claro/escuro"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><g stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" id="side" aria-label="Navegação">
+    <nav>
+      <a href="/pt/"><span class="nl">Início</span></a>
+      <a href="/pt/minha-faceit/"><span>◉ Minha FACEIT</span></a>
+      <a href="/pt/minha-steam/"><span>◎ Minha Steam</span></a>
+      <a href="/pt/funcoes/"><span>👥 Funções</span></a>
+      <a href="/pt/analises/"><span>▤ Análises</span></a>
+      <a class="nav-gw" href="/pt/eventos/"><span>🎁 Eventos</span></a>
+      <details class="nav-g" data-k="maps">
+        <summary class="nav-h"><a href="/pt/mapas/">Granadas</a></summary>
+        <div class="nav-sub">Por Mapa</div>
+<a href="/pt/ancient/"><span class="nl">Ancient</span><span class="n">77</span></a><a href="/pt/anubis/"><span class="nl">Anubis</span><span class="n">52</span></a><a href="/pt/cache/" aria-current="page"><span class="nl">Cache</span><span class="n">65</span></a><a href="/pt/dust2/"><span class="nl">Dust2</span><span class="n">79</span></a><a href="/pt/inferno/"><span class="nl">Inferno</span><span class="n">42</span></a><a href="/pt/mirage/"><span class="nl">Mirage</span><span class="n">94</span></a><a href="/pt/nuke/"><span class="nl">Nuke</span><span class="n">61</span></a>        <div class="nav-sub">Por Side</div>
+<a href="/pt/granadas/tr/"><span class="nl">TR</span><span class="n">264</span></a><a href="/pt/granadas/ct/"><span class="nl">CT</span><span class="n">206</span></a>      </details>
+      <details class="nav-g" data-k="plays">
+        <summary class="nav-h"><a href="/pt/jogadas/">Jogadas dos Pros</a></summary>
+        <div class="nav-sub">Por Mapa</div>
+<a href="/pt/ancient/jogadas/"><span class="nl">Ancient</span><span class="n">36</span></a><a href="/pt/anubis/jogadas/"><span class="nl">Anubis</span><span class="n">12</span></a><a href="/pt/cache/jogadas/" aria-current="page"><span class="nl">Cache</span><span class="n">23</span></a><a href="/pt/dust2/jogadas/"><span class="nl">Dust2</span><span class="n">31</span></a><a href="/pt/inferno/jogadas/"><span class="nl">Inferno</span><span class="n">15</span></a><a href="/pt/mirage/jogadas/"><span class="nl">Mirage</span><span class="n">37</span></a><a href="/pt/nuke/jogadas/"><span class="nl">Nuke</span><span class="n">27</span></a>        <div class="nav-sub">Por Time</div>
+<a href="/pt/time/g2/jogadas/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/de.svg" alt="Alemanha" title="Alemanha" width="16" height="12"></span>G2</span><span class="n">12</span></a><a href="/pt/time/heroic/jogadas/"><span class="nl"><span class="nav-flag"></span>Heroic</span><span class="n">11</span></a><a href="/pt/time/mouz/jogadas/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/de.svg" alt="Alemanha" title="Alemanha" width="16" height="12"></span>MOUZ</span><span class="n">10</span></a><a href="/pt/time/100-thieves/jogadas/"><span class="nl"><span class="nav-flag"></span>100 Thieves</span><span class="n">10</span></a><a href="/pt/time/imperial-esports/jogadas/"><span class="nl"><span class="nav-flag"></span>Imperial Esports</span><span class="n">10</span></a><a href="/pt/time/eternal-fire/jogadas/"><span class="nl"><span class="nav-flag"></span>Eternal Fire</span><span class="n">10</span></a><a href="/pt/time/9z-globant/jogadas/"><span class="nl"><span class="nav-flag"></span>9z Globant</span><span class="n">9</span></a><a href="/pt/time/spirit/jogadas/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ru.svg" alt="Rússia" title="Rússia" width="16" height="12"></span>Spirit</span><span class="n">8</span></a><a href="/pt/time/wildcard/jogadas/"><span class="nl"><span class="nav-flag"></span>Wildcard</span><span class="n">8</span></a><a href="/pt/time/falcons/jogadas/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/sa.svg" alt="Arábia Saudita" title="Arábia Saudita" width="16" height="12"></span>Falcons</span><span class="n">8</span></a><a href="/pt/time/lynn-vision-gaming/jogadas/"><span class="nl"><span class="nav-flag"></span>Lynn Vision Gaming</span><span class="n">8</span></a><a href="/pt/time/m80/jogadas/"><span class="nl"><span class="nav-flag"></span>M80</span><span class="n">8</span></a><a href="/pt/time/vitality/jogadas/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/fr.svg" alt="França" title="França" width="16" height="12"></span>Vitality</span><span class="n">8</span></a><a href="/pt/time/fut/jogadas/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/tr.svg" alt="Turquia" title="Turquia" width="16" height="12"></span>FUT</span><span class="n">8</span></a><a href="/pt/time/furia/jogadas/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>FURIA</span><span class="n">7</span></a><a href="/pt/time/team-liquid/jogadas/"><span class="nl"><span class="nav-flag"></span>Team Liquid</span><span class="n">7</span></a><a href="/pt/time/chinggis-warriors/jogadas/"><span class="nl"><span class="nav-flag"></span>Chinggis Warriors</span><span class="n">6</span></a><a href="/pt/time/faze-clan/jogadas/"><span class="nl"><span class="nav-flag"></span>FaZe Clan</span><span class="n">6</span></a><a href="/pt/time/pvision/jogadas/"><span class="nl"><span class="nav-flag"></span>PVISION</span><span class="n">4</span></a><a href="/pt/time/ninjas-in-pyjamas/jogadas/"><span class="nl"><span class="nav-flag"></span>Ninjas in Pyjamas</span><span class="n">4</span></a><a href="/pt/time/parivision/jogadas/"><span class="nl"><span class="nav-flag"></span>PARIVISION</span><span class="n">4</span></a><a href="/pt/time/magic/jogadas/"><span class="nl"><span class="nav-flag"></span>Magic</span><span class="n">4</span></a><a href="/pt/time/dendele/jogadas/"><span class="nl"><span class="nav-flag"></span>DENDELE</span><span class="n">4</span></a><a href="/pt/time/legacy/jogadas/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>Legacy</span><span class="n">3</span></a><a href="/pt/time/flyquest/jogadas/"><span class="nl"><span class="nav-flag"></span>FlyQuest</span><span class="n">2</span></a><a href="/pt/time/gosh/jogadas/"><span class="nl"><span class="nav-flag"></span>GOSH</span><span class="n">2</span></a>      </details>
+      <details class="nav-g" data-k="events">
+        <summary class="nav-h"><a href="/pt/torneios/">Torneios</a></summary>
+<a href="/pt/torneio/pgl-major-singapore-2026-stage-1-lynn/"><span class="nl">PGL Major Singapore 2026 Stage 1 Lynn</span></a><a href="/pt/torneio/pgl-major-singapore-2026-stage-1/"><span class="nl">PGL Major Singapore 2026 Stage 1</span></a><a href="/pt/torneio/pgl-cluj-napoca-2027-closed-qualifier/"><span class="nl">PGL Cluj Napoca 2027 Closed Qualifier</span></a><a href="/pt/torneio/blast-rivals-2026-season-2/"><span class="nl">BLAST Rivals 2026 Season 2</span></a>      </details>
+      <details class="nav-g" data-k="players">
+        <summary class="nav-h"><a href="/pt/jogadores/">Jogadores</a></summary>
+<a href="/pt/jogador/21zweih/"><span class="nl"><span class="nav-flag"></span>21zweih <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/adamb/"><span class="nl"><span class="nav-flag"></span>adamb <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/alistair/"><span class="nl"><span class="nav-flag"></span>aliStair <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/apex/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/fr.svg" alt="França" title="França" width="16" height="12"></span>apEX <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/art/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>art <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/asap/"><span class="nl"><span class="nav-flag"></span>asap <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/awwwww/"><span class="nl"><span class="nav-flag"></span>AWwwww <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/brollan/"><span class="nl"><span class="nav-flag"></span>Brollan <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/c4llm3su3/"><span class="nl"><span class="nav-flag"></span>C4LLM3SU3 <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/chelo/"><span class="nl"><span class="nav-flag"></span>chelo <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/chr1zn/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Chr1zN <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/cool4st/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>cool4st <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/coolio/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>coolio <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/cxzi/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Cxzi <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/decenty/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>decenty <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/dem0n/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>dem0n <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/dev1ce/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>dev1ce <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/dgt/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>dgt <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/doc/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>doc <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/donk/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ru.svg" alt="Rússia" title="Rússia" width="16" height="12"></span>donk <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/dumau/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>dumau <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/dziugss/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/lt.svg" alt="Lituânia" title="Lituânia" width="16" height="12"></span>dziugss <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/elige/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>EliGE <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/emiliaqaq/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>EmiliaQAQ <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/fallen/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>FalleN <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/fl1t/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>FL1T <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/flamez/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/il.svg" alt="Israel" title="Israel" width="16" height="12"></span>flameZ <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/fr3nd/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>fr3nd <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/frozen/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>frozen <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/fury5k/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>fury5k <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/gafolo/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>gafolo <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/gizmy/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Gizmy <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/heavygod/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/il.svg" alt="Israel" title="Israel" width="16" height="12"></span>HeavyGod <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/hext/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>HexT <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/history/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>history <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/hobbit/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>hobbit <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/huasopeek/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>HUASOPEEK <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/hunter/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ba.svg" alt="Bósnia" title="Bósnia" width="16" height="12"></span>huNter <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/ins/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>INS <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/jame/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Jame <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/jba/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>JBa <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/jboen/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>JBOEN <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/jcobbb/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>jcobbb <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/jks/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>jks <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/jorko/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Jorko <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/jottaaa/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>jottAAA <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/jt/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>JT <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/karrigan/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/dk.svg" alt="Dinamarca" title="Dinamarca" width="16" height="12"></span>karrigan <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/koala/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>koala <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/krimbo/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Krimbo <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/kscerato/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>KSCERATO <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/ksloks/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>ksloks <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/kvem/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Kvem <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/kyousuke/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ru.svg" alt="Rússia" title="Rússia" width="16" height="12"></span>kyousuke <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/lake/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Lake <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/latto/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>latto <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/lattykk/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>lattykk <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/luchov/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>luchov <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/m0nesy/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ru.svg" alt="Rússia" title="Rússia" width="16" height="12"></span>m0NESY <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/magisk/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Magisk <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/magixx/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ru.svg" alt="Rússia" title="Rússia" width="16" height="12"></span>magixx <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/malbsmd/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>malbsMd <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/martinezsa/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>MartinezSa <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/masval/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>MaSvAl <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/matys/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/sk.svg" alt="Eslováquia" title="Eslováquia" width="16" height="12"></span>MATYS <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/max/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>max <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/maxxkor/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>maxxkor <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/mezii/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/gb.svg" alt="Reino Unido" title="Reino Unido" width="16" height="12"></span>mezii <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/mistem/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>MisteM <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/molodoy/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/kz.svg" alt="Cazaquistão" title="Cazaquistão" width="16" height="12"></span>molodoy <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/mzinho/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>mzinho <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/naf-fly/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>NAF-FLY <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/neityu/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Neityu <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/nemanha/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>nEMANHA <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/nertz/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/il.svg" alt="Israel" title="Israel" width="16" height="12"></span>NertZ <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/nettik/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>nettik <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/niko/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ba.svg" alt="Bósnia" title="Bósnia" width="16" height="12"></span>NiKo <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/nilo/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>nilo <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/noway/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>noway <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/poiii/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>poiii <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/pr/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>PR <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/r1nkle/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ua.svg" alt="Ucrânia" title="Ucrânia" width="16" height="12"></span>r1nkle <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/rain/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>rain <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/rdnzao/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>rdnzao <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/reck/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>reck <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/regali/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>regali <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/ropz/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ee.svg" alt="Estônia" title="Estônia" width="16" height="12"></span>ropz <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/roux/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>ROUX <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/s1mple/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>s1mple <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/s1n/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>s1n <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/saadzin/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>saadzin <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/sfade8/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>sFade8 <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/sh1ro/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ru.svg" alt="Rússia" title="Rússia" width="16" height="12"></span>sh1ro <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/sirah/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>sirah <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/sjuush/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>sjuush <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/sk0r/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>sk0R <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/slaxz/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>slaxz- <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/soulfly/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>soulfly <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/spinx/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/il.svg" alt="Israel" title="Israel" width="16" height="12"></span>Spinx <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/starry/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Starry <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/stavn/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>stavn <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/sunpayus/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/es.svg" alt="Espanha" title="Espanha" width="16" height="12"></span>SunPayus <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/susp/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>susp <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/swisher/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Swisher <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/tenzy/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>tenzy <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/teses/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/dk.svg" alt="Dinamarca" title="Dinamarca" width="16" height="12"></span>TeSeS <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/tikuak/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>tikuak <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/tn1r/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ru.svg" alt="Rússia" title="Rússia" width="16" height="12"></span>tN1R <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/torzsi/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/hu.svg" alt="Hungria" title="Hungria" width="16" height="12"></span>torzsi <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/try/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ar.svg" alt="Argentina" title="Argentina" width="16" height="12"></span>try <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/twistzz/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Twistzz <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/vexite/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>Vexite <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/vini/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>VINI <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/westmelon/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>westmelon <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/xelex/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>xelex <span class="role role-rifler sm">Rifler</span></span></a><a href="/pt/jogador/xertion/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/il.svg" alt="Israel" title="Israel" width="16" height="12"></span>xertioN <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/xfl0ud/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/tr.svg" alt="Turquia" title="Turquia" width="16" height="12"></span>xfl0ud <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/xielo/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>xiELO <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/xkacpersky/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>xKacpersky <span class="role role-support sm">Suporte</span></span></a><a href="/pt/jogador/yekindar/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/lv.svg" alt="Letônia" title="Letônia" width="16" height="12"></span>YEKINDAR <span class="role role-entry sm">Entry</span></span></a><a href="/pt/jogador/yuurih/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>yuurih <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/z4kr/" data-more-item hidden><span class="nl"><span class="nav-flag"></span>z4KR <span class="role role-awp sm">AWP</span></span></a><a href="/pt/jogador/zont1x/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/ua.svg" alt="Ucrânia" title="Ucrânia" width="16" height="12"></span>zont1x <span class="role role-lurker sm">Lurker</span></span></a><a href="/pt/jogador/zywoo/" data-more-item hidden><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/fr.svg" alt="França" title="França" width="16" height="12"></span>ZywOo <span class="role role-awp sm">AWP</span></span></a><button type="button" class="more-btn side-more" data-show-more>+ Mostrar mais 10</button><button type="button" class="more-btn side-more" data-show-less hidden>− Mostrar menos</button>
+        <a class="more" href="/pt/jogadores/">ver todos (124)</a>      </details>
+      <details class="nav-g" data-k="teams">
+        <summary class="nav-h"><a href="/pt/times/">Times</a></summary>
+<a href="/pt/time/100-thieves/"><span class="nl"><span class="nav-flag"></span>100 Thieves</span></a><a href="/pt/time/9z-globant/"><span class="nl"><span class="nav-flag"></span>9z Globant</span></a><a href="/pt/time/chinggis-warriors/"><span class="nl"><span class="nav-flag"></span>Chinggis Warriors</span></a><a href="/pt/time/dendele/"><span class="nl"><span class="nav-flag"></span>DENDELE</span></a><a href="/pt/time/eternal-fire/"><span class="nl"><span class="nav-flag"></span>Eternal Fire</span></a><a href="/pt/time/falcons/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/sa.svg" alt="Arábia Saudita" title="Arábia Saudita" width="16" height="12"></span>Falcons</span></a><a href="/pt/time/faze-clan/"><span class="nl"><span class="nav-flag"></span>FaZe Clan</span></a><a href="/pt/time/flyquest/"><span class="nl"><span class="nav-flag"></span>FlyQuest</span></a><a href="/pt/time/furia/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/br.svg" alt="Brasil" title="Brasil" width="16" height="12"></span>FURIA</span></a><a href="/pt/time/fut/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/tr.svg" alt="Turquia" title="Turquia" width="16" height="12"></span>FUT</span></a><a href="/pt/time/g2/"><span class="nl"><span class="nav-flag"><img class="flag" src="/static/flags/de.svg" alt="Alemanha" title="Alemanha" width="16" height="12"></span>G2</span></a><a href="/pt/time/gosh/"><span class="nl"><span class="nav-flag"></span>GOSH</span></a><a class="more" href="/pt/times/">ver todos (26)</a>      </details>
+      <details class="nav-g nav-premium" data-k="premium">
+        <summary class="nav-h"><a href="/pt/premium/">♛ Área Premium</a></summary>
+        <a href="/pt/comparar-minha-demo/"><span class="nl"><span class="nav-flag">⇄</span>Comparar minha demo</span></a>
+        <a href="/pt/plano-de-treino/"><span class="nl"><span class="nav-flag">🎯</span>Plano de treino</span></a>
+        <a href="/pt/taticas/"><span class="nl"><span class="nav-flag">♟</span>Táticas</span></a>
+        <a href="/pt/meta-grenades/"><span class="nl"><span class="nav-flag">🔥</span>Meta Grenades</span></a>
+      </details>
+      <div class="nav-sep"></div>
+      <a href="/pt/sobre/"><span class="nl">Sobre</span></a>
+      <a href="/pt/privacidade/"><span class="nl">Privacidade</span></a>
+      <button type="button" class="side-collapse" id="sideCollapse" aria-controls="side">« Recolher menu</button>
+    </nav>
+    <script>
+      /* every section always starts collapsed, on computers and phones (user's choice, 2026-11-21: Maps, then phones,
+         then Premium kept reopening from the remembered state); clear what older versions saved */
+      try { localStorage.removeItem("navOpen"); } catch (e) {}
+    </script>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main class="content">
+<a class="back-btn" id="backBtn" href="/pt/">← Voltar</a><nav class="crumbs"><a href="/pt/">Início</a> › <a href="/pt/cache/">Cache</a> ›
+  <a href="/pt/cache/jogadas/">Jogadas</a> › Entrada B da Wildcard</nav>
+<h1> Entrada B da Wildcard <span class="muted h-sub">· Cache</span></h1>
+<p class="muted">11 rounds · round ganho em 73% · plant em média aos 0:46
+ · <a href="/pt/time/wildcard/">Wildcard</a></p>
+<div class="react" data-k="p:de_cache/wildcard-b">
+  <button class="btn small like-btn" type="button" aria-pressed="false" data-act="like"><span aria-hidden="true">👍</span> <span class="like-n">Curtir</span></button>
+  <button class="btn small rep-btn" type="button" data-act="report">⚑ Reportar problema</button>
+  <form class="rep-form" hidden>
+    <div class="rep-title">O que está errado?</div>
+<label><input type="radio" name="reason" value="video" checked> Vídeo quebrado ou não carrega</label><label><input type="radio" name="reason" value="wrong"> A lineup não funciona / posição errada</label><label><input type="radio" name="reason" value="outdated"> Mapa mudou, ficou desatualizada</label><label><input type="radio" name="reason" value="other"> Outro problema</label>    <textarea name="note" maxlength="500" rows="2" placeholder="Detalhes (opcional)"></textarea>
+    <div class="rep-actions"><button class="btn small cta" type="submit">Enviar</button>
+      <button class="btn small" type="button" data-act="cancel">Cancelar</button></div>
+  </form>
+  <span class="muted small rep-msg" role="status" hidden></span>
+</div>
+<div class="warn-box removed-box" role="note" hidden>Esta jogada foi removida pela moderação e sai do site na próxima atualização.</div>
+
+<div class="play-grid">
+  <section class="play-view">
+    <div class="replay" id="play" data-plays='["wildcard-vs-chinggis-warriors-m2-cache-r1", "wildcard-vs-chinggis-warriors-m2-cache-r4", "wildcard-vs-chinggis-warriors-m2-cache-r6", "wildcard-vs-chinggis-warriors-m2-cache-r7", "wildcard-vs-chinggis-warriors-m2-cache-r10", "wildcard-vs-chinggis-warriors-m2-cache-r11", "imperial-vs-wildcard-m3-cache-r2", "imperial-vs-wildcard-m3-cache-r3", "imperial-vs-wildcard-m3-cache-r6", "imperial-vs-wildcard-m3-cache-r8", "imperial-vs-wildcard-m3-cache-r10"]' data-map="cache"
+         data-mapdef='{"pos_x": -2000.0, "pos_y": 3250.0, "radar_size": 1024, "scale": 5.5}'
+         data-labels='[["Bomb B", 342.7, 755.3], ["Meio", 414.5, 548.4], ["Bomb A", 353.1, 283.3], ["Garagem do meio", 601.6, 563.8], ["Base TR", 845.6, 596.7], ["Outside A", 601.3, 465.6], ["Sagu\u00e3o B", 543.6, 751.3], ["Garagem", 481.3, 337.1], ["Rua CT", 197.8, 563.5], ["TYard", 732.0, 547.3], ["Toyota", 208.9, 375.3], ["Azul", 534.0, 223.5], ["Garagem da B", 443.6, 731.1], ["CT da A", 214.2, 725.5], ["Fora B", 715.3, 715.3], ["Rua", 328.5, 457.3], ["Long A", 583.3, 358.0], ["T\u00f3xico", 511.1, 829.1], ["Xadrez", 379.8, 651.8], ["\u00d4nibus", 128.9, 548.9], ["Base CT", 102.9, 475.5], ["Liga/Janela", 270.7, 568.2], ["Empilhadeira", 414.9, 343.8], ["Useless", 566.5, 645.5], ["Porta Azul", 406.4, 215.6], ["P\u00e9zinho Lona", 510.7, 468.0], ["Quad", 311.1, 190.2], ["Metal", 369.1, 356.0], ["Heaven", 260.2, 698.0], ["Lona", 508.4, 460.4], ["Trincheira", 295.1, 818.0], ["Areia", 366.5, 600.7], ["Esquina", 294.5, 378.4], ["Simple", 309.5, 713.1], ["Caminh\u00e3o", 717.1, 468.7], ["Escanteio", 364.4, 193.3], ["Inferno", 250.2, 646.0], ["Cubby", 460.2, 476.0], ["Toxic", 341.6, 362.0], ["Mid Roof", 410.4, 610.0], ["Duto", 456.9, 640.9], ["Escada", 346.0, 397.6], ["P\u00e9zinho da A", 441.6, 240.0], ["Vermelho", 581.6, 526.7], ["Mid", 467.5, 475.3], ["Back Hall", 293.3, 656.5]]'>
+      <div class="play-canvas">
+        <canvas width="1024" height="1024" aria-label="Replay 2D do round"></canvas>
+        <div class="feed" data-out="feed" aria-live="polite"></div>
+      </div>
+      <div class="replay-bar">
+        <button class="btn" data-act="play" aria-label="Reproduzir ou pausar">▶</button>
+        <input type="range" min="0" max="1000" value="0" aria-label="Tempo">
+        <span class="muted small" data-out="time"></span>
+      </div>
+      <div class="replay-bar small">
+        <button class="btn small" data-act="start">Início do round</button>
+        <span class="seg"><button data-speed="1" class="on">1x</button><button data-speed="2">2x</button><button data-speed="4">4x</button></span>
+      </div>
+    </div>
+  </section>
+  <section class="play-rounds">
+    <figure class="play-pov" id="pov" hidden>
+      <video data-tools muted playsinline controls preload="none" aria-label="Vídeo em primeira pessoa da entrada"></video>
+      <figcaption class="muted small" data-pov-caption="A jogada na visão de cada atacante: {p}"></figcaption>
+    </figure>
+    <h2>Rounds</h2>
+    <div class="round-list">
+      <button class="round-item" data-play="wildcard-vs-chinggis-warriors-m2-cache-r1">
+        <span class="ri-top"><b>vs  Chinggis Warriors</b> · Round 1
+          <span class="badge win">venceu</span></span>
+        <span class="muted small"><span class="mref">Chinggis Warriors vs Wildcard <b>13–11</b> · mapa 2</span></span>
+        <span class="muted small">plant aos 1:05 de round · 26/11/2026</span>
+        <span class="ri-util"><span class="dot-nade type-decoy" title="nEMANHA · decoy"></span><span class="dot-nade type-smoke" title="Cxzi · smoke"></span><span class="dot-nade type-molotov" title="Cxzi · molotov"></span><span class="dot-nade type-flash" title="Cxzi · flash"></span><span class="dot-nade type-smoke" title="Cxzi · smoke"></span><span class="dot-nade type-flash" title="fr3nd · flash"></span></span>
+      </button>
+      <button class="round-item" data-play="wildcard-vs-chinggis-warriors-m2-cache-r4">
+        <span class="ri-top"><b>vs  Chinggis Warriors</b> · Round 4
+          <span class="badge win">venceu</span></span>
+        <span class="muted small"><span class="mref">Chinggis Warriors vs Wildcard <b>13–11</b> · mapa 2</span></span>
+        <span class="muted small">plant aos 1:14 de round · 26/11/2026</span>
+        <span class="ri-util"><span class="dot-nade type-smoke" title="Cxzi · smoke"></span><span class="dot-nade type-molotov" title="Cxzi · molotov"></span><span class="dot-nade type-flash" title="reck · flash"></span><span class="dot-nade type-he" title="Cxzi · he"></span><span class="dot-nade type-smoke" title="reck · smoke"></span><span class="dot-nade type-flash" title="Cxzi · flash"></span><span class="dot-nade type-molotov" title="reck · molotov"></span><span class="dot-nade type-smoke" title="HexT · smoke"></span><span class="dot-nade type-he" title="reck · he"></span><span class="dot-nade type-he" title="nEMANHA · he"></span><span class="dot-nade type-flash" title="nEMANHA · flash"></span><span class="dot-nade type-molotov" title="fr3nd · molotov"></span><span class="dot-nade type-molotov" title="HexT · molotov"></span><span class="dot-nade type-smoke" title="nEMANHA · smoke"></span><span class="dot-nade type-molotov" title="nEMANHA · molotov"></span><span class="dot-nade type-smoke" title="fr3nd · smoke"></span><span class="dot-nade type-flash" title="fr3nd · flash"></span></span>
+      </button>
+      <button class="round-item" data-play="wildcard-vs-chinggis-warriors-m2-cache-r6">
+        <span class="ri-top"><b>vs  Chinggis Warriors</b> · Round 6
+          <span class="badge win">venceu</span></span>
+        <span class="muted small"><span class="mref">Chinggis Warriors vs Wildcard <b>13–11</b> · mapa 2</span></span>
+        <span class="muted small">plant aos 0:42 de round · 26/11/2026</span>
+        <span class="ri-util"><span class="dot-nade type-smoke" title="nEMANHA · smoke"></span><span class="dot-nade type-molotov" title="HexT · molotov"></span><span class="dot-nade type-flash" title="HexT · flash"></span><span class="dot-nade type-he" title="nEMANHA · he"></span><span class="dot-nade type-smoke" title="HexT · smoke"></span><span class="dot-nade type-flash" title="reck · flash"></span><span class="dot-nade type-flash" title="fr3nd · flash"></span><span class="dot-nade type-molotov" title="fr3nd · molotov"></span><span class="dot-nade type-molotov" title="reck · molotov"></span><span class="dot-nade type-smoke" title="fr3nd · smoke"></span><span class="dot-nade type-molotov" title="nEMANHA · molotov"></span></span>
+      </button>
+      <button class="round-item" data-play="wildcard-vs-chinggis-warriors-m2-cache-r7">
+        <span class="ri-top"><b>vs  Chinggis Warriors</b> · Round 7
+          <span class="badge win">venceu</span></span>
+        <span class="muted small"><span class="mref">Chinggis Warriors vs Wildcard <b>13–11</b> · mapa 2</span></span>
+        <span class="muted small">plant aos 1:23 de round · 26/11/2026</span>
+        <span class="ri-util"><span class="dot-nade type-smoke" title="nEMANHA · smoke"></span><span class="dot-nade type-molotov" title="HexT · molotov"></span><span class="dot-nade type-he" title="reck · he"></span><span class="dot-nade type-flash" title="HexT · flash"></span><span class="dot-nade type-molotov" title="nEMANHA · molotov"></span><span class="dot-nade type-flash" title="nEMANHA · flash"></span><span class="dot-nade type-smoke" title="HexT · smoke"></span><span class="dot-nade type-molotov" title="HexT · molotov"></span><span class="dot-nade type-flash" title="HexT · flash"></span><span class="dot-nade type-smoke" title="fr3nd · smoke"></span><span class="dot-nade type-he" title="Cxzi · he"></span><span class="dot-nade type-molotov" title="fr3nd · molotov"></span><span class="dot-nade type-flash" title="fr3nd · flash"></span><span class="dot-nade type-flash" title="fr3nd · flash"></span><span class="dot-nade type-smoke" title="reck · smoke"></span><span class="dot-nade type-flash" title="nEMANHA · flash"></span></span>
+      </button>
+      <button class="round-item" data-play="wildcard-vs-chinggis-warriors-m2-cache-r10">
+        <span class="ri-top"><b>vs  Chinggis Warriors</b> · Round 10
+          <span class="badge loss">perdeu</span></span>
+        <span class="muted small"><span class="mref">Chinggis Warriors vs Wildcard <b>13–11</b> · mapa 2</span></span>
+        <span class="muted small">plant aos 0:27 de round · 26/11/2026</span>
+        <span class="ri-util"><span class="dot-nade type-flash" title="reck · flash"></span></span>
+      </button>
+      <button class="round-item" data-play="wildcard-vs-chinggis-warriors-m2-cache-r11">
+        <span class="ri-top"><b>vs  Chinggis Warriors</b> · Round 11
+          <span class="badge loss">perdeu</span></span>
+        <span class="muted small"><span class="mref">Chinggis Warriors vs Wildcard <b>13–11</b> · mapa 2</span></span>
+        <span class="muted small">plant aos 1:38 de round · 26/11/2026</span>
+        <span class="ri-util"><span class="dot-nade type-smoke" title="nEMANHA · smoke"></span><span class="dot-nade type-flash" title="HexT · flash"></span><span class="dot-nade type-smoke" title="Cxzi · smoke"></span><span class="dot-nade type-flash" title="Cxzi · flash"></span><span class="dot-nade type-he" title="reck · he"></span><span class="dot-nade type-smoke" title="reck · smoke"></span><span class="dot-nade type-flash" title="HexT · flash"></span><span class="dot-nade type-molotov" title="reck · molotov"></span><span class="dot-nade type-smoke" title="HexT · smoke"></span><span class="dot-nade type-molotov" title="HexT · molotov"></span><span class="dot-nade type-flash" title="Cxzi · flash"></span><span class="dot-nade type-molotov" title="fr3nd · molotov"></span><span class="dot-nade type-molotov" title="Cxzi · molotov"></span><span class="dot-nade type-molotov" title="nEMANHA · molotov"></span><span class="dot-nade type-he" title="nEMANHA · he"></span><span class="dot-nade type-flash" title="reck · flash"></span><span class="dot-nade type-smoke" title="nEMANHA · smoke"></span><span class="dot-nade type-flash" title="nEMANHA · flash"></span></span>
+      </button>
+      <button class="round-item" data-play="imperial-vs-wildcard-m3-cache-r2">
+        <span class="ri-top"><b>vs  Imperial Esports</b> · Round 2
+          <span class="badge win">venceu</span></span>
+        <span class="muted small"><span class="mref">Imperial Esports vs Wildcard <b>13–8</b> · mapa 3</span></span>
+        <span class="muted small">plant aos 0:46 de round · 27/11/2026</span>
+        <span class="ri-util"><span class="dot-nade type-smoke" title="Cxzi · smoke"></span><span class="dot-nade type-flash" title="nEMANHA · flash"></span><span class="dot-nade type-molotov" title="Cxzi · molotov"></span><span class="dot-nade type-flash" title="reck · flash"></span><span class="dot-nade type-molotov" title="reck · molotov"></span><span class="dot-nade type-molotov" title="nEMANHA · molotov"></span><span class="dot-nade type-smoke" title="fr3nd · smoke"></span><span class="dot-nade type-he" title="nEMANHA · he"></span><span class="dot-nade type-smoke" title="nEMANHA · smoke"></span><span class="dot-nade type-flash" title="fr3nd · flash"></span><span class="dot-nade type-flash" title="HexT · flash"></span><span class="dot-nade type-flash" title="fr3nd · flash"></span><span class="dot-nade type-smoke" title="HexT · smoke"></span><span class="dot-nade type-he" title="fr3nd · he"></span><span class="dot-nade type-molotov" title="HexT · molotov"></span></span>
+      </button>
+      <button class="round-item" data-play="imperial-vs-wildcard-m3-cache-r3">
+        <span class="ri-top"><b>vs  Imperial Esports</b> · Round 3
+          <span class="badge win">venceu</span></span>
+        <span class="muted small"><span class="mref">Imperial Esports vs Wildcard <b>13–8</b> · mapa 3</span></span>
+        <span class="muted small">plant aos 0:43 de round · 27/11/2026</span>
+        <span class="ri-util"><span class="dot-nade type-smoke" title="Cxzi · smoke"></span><span class="dot-nade type-flash" title="Cxzi · flash"></span><span class="dot-nade type-flash" title="reck · flash"></span><span class="dot-nade type-molotov" title="Cxzi · molotov"></span><span class="dot-nade type-molotov" title="nEMANHA · molotov"></span><span class="dot-nade type-molotov" title="reck · molotov"></span><span class="dot-nade type-he" title="nEMANHA · he"></span><span class="dot-nade type-he" title="Cxzi · he"></span><span class="dot-nade type-molotov" title="fr3nd · molotov"></span><span class="dot-nade type-flash" title="fr3nd · flash"></span><span class="dot-nade type-flash" title="fr3nd · flash"></span><span class="dot-nade type-smoke" title="nEMANHA · smoke"></span><span class="dot-nade type-molotov" title="HexT · molotov"></span><span class="dot-nade type-smoke" title="fr3nd · smoke"></span><span class="dot-nade type-smoke" title="HexT · smoke"></span></span>
+      </button>
+      <button class="round-item" data-play="imperial-vs-wildcard-m3-cache-r6">
+        <span class="ri-top"><b>vs  Imperial Esports</b> · Round 6
+          <span class="badge loss">perdeu</span></span>
+        <span class="muted small"><span class="mref">Imperial Esports vs Wildcard <b>13–8</b> · mapa 3</span></span>
+        <span class="muted small">plant aos 0:45 de round · 27/11/2026</span>
+        <span class="ri-util"><span class="dot-nade type-smoke" title="Cxzi · smoke"></span><span class="dot-nade type-smoke" title="nEMANHA · smoke"></span><span class="dot-nade type-flash" title="Cxzi · flash"></span><span class="dot-nade type-flash" title="Cxzi · flash"></span><span class="dot-nade type-molotov" title="nEMANHA · molotov"></span><span class="dot-nade type-smoke" title="reck · smoke"></span><span class="dot-nade type-flash" title="fr3nd · flash"></span><span class="dot-nade type-molotov" title="reck · molotov"></span><span class="dot-nade type-molotov" title="Cxzi · molotov"></span><span class="dot-nade type-flash" title="reck · flash"></span><span class="dot-nade type-smoke" title="fr3nd · smoke"></span></span>
+      </button>
+      <button class="round-item" data-play="imperial-vs-wildcard-m3-cache-r8">
+        <span class="ri-top"><b>vs  Imperial Esports</b> · Round 8
+          <span class="badge win">venceu</span></span>
+        <span class="muted small"><span class="mref">Imperial Esports vs Wildcard <b>13–8</b> · mapa 3</span></span>
+        <span class="muted small">plant aos 1:02 de round · 27/11/2026</span>
+        <span class="ri-util"><span class="dot-nade type-smoke" title="nEMANHA · smoke"></span><span class="dot-nade type-flash" title="nEMANHA · flash"></span><span class="dot-nade type-smoke" title="reck · smoke"></span><span class="dot-nade type-flash" title="fr3nd · flash"></span><span class="dot-nade type-molotov" title="HexT · molotov"></span><span class="dot-nade type-molotov" title="reck · molotov"></span><span class="dot-nade type-molotov" title="nEMANHA · molotov"></span><span class="dot-nade type-flash" title="Cxzi · flash"></span><span class="dot-nade type-flash" title="reck · flash"></span><span class="dot-nade type-he" title="reck · he"></span><span class="dot-nade type-molotov" title="Cxzi · molotov"></span><span class="dot-nade type-smoke" title="fr3nd · smoke"></span><span class="dot-nade type-smoke" title="Cxzi · smoke"></span><span class="dot-nade type-he" title="Cxzi · he"></span><span class="dot-nade type-flash" title="HexT · flash"></span><span class="dot-nade type-molotov" title="fr3nd · molotov"></span><span class="dot-nade type-flash" title="HexT · flash"></span><span class="dot-nade type-flash" title="fr3nd · flash"></span><span class="dot-nade type-smoke" title="HexT · smoke"></span></span>
+      </button>
+      <button class="round-item" data-play="imperial-vs-wildcard-m3-cache-r10">
+        <span class="ri-top"><b>vs  Imperial Esports</b> · Round 10
+          <span class="badge win">venceu</span></span>
+        <span class="muted small"><span class="mref">Imperial Esports vs Wildcard <b>13–8</b> · mapa 3</span></span>
+        <span class="muted small">plant aos 0:27 de round · 27/11/2026</span>
+        <span class="ri-util"><span class="dot-nade type-smoke" title="Cxzi · smoke"></span><span class="dot-nade type-flash" title="reck · flash"></span><span class="dot-nade type-smoke" title="HexT · smoke"></span><span class="dot-nade type-flash" title="nEMANHA · flash"></span><span class="dot-nade type-smoke" title="reck · smoke"></span><span class="dot-nade type-molotov" title="Cxzi · molotov"></span></span>
+      </button>
+    </div>
+  </section>
+</div>
+
+<section>
+  <h2>Partidas em que isso aconteceu</h2>
+  <ul class="mref-list"><li><span class="mref">Chinggis Warriors vs Wildcard <b>13–11</b> · <a href="/pt/torneio/pgl-major-singapore-2026-stage-1/">PGL Major Singapore 2026 Stage 1</a> · mapa 2 · 26/11/2026</span> <span class="muted small">· 6 rounds</span></li><li><span class="mref">Imperial Esports vs Wildcard <b>13–8</b> · <a href="/pt/torneio/pgl-major-singapore-2026-stage-1/">PGL Major Singapore 2026 Stage 1</a> · mapa 3 · 27/11/2026</span> <span class="muted small">· 5 rounds</span></li></ul>
+</section>
+<section>
+  <h2>Por onde entram</h2>
+  <p class="muted">Onde os jogadores do TR estavam 6 segundos antes do plant (somando todos os rounds).</p>
+  <div class="chips"><span class="chip">Trincheira <span class="muted">· 10</span></span><span class="chip">Garagem da B <span class="muted">· 8</span></span><span class="chip">Xadrez <span class="muted">· 4</span></span><span class="chip">Tóxico <span class="muted">· 1</span></span></div>
+</section>
+
+<section>
+  <h2>Granadas usadas nessas entradas</h2>
+  <p class="muted">Lineups publicadas que o time jogou antes do plant nesses rounds.</p>
+  <div class="cards"><a class="card" href="/pt/cache/smoke-connector-from-t-spawn-t/" data-id="smoke-connector-from-t-spawn-t"
+   data-type="smoke" data-side="T" data-area="Connector" data-map="cache"
+   data-teams="eternal-fire fut heroic imperial-esports mouz wildcard" data-players="chelo coolio cxzi dem0n kvem martinezsa mistem nemanha susp xertion xfl0ud"
+   data-count="26" data-eff="-1">
+  <svg class="radar" viewBox="190.7 240.3 694.9 694.9" role="img" aria-label="Trajetória: Smoke Liga/Janela (de Base TR)">
+  <image href="/static/radars/cache.webp" x="0" y="0" width="1024" height="1024"/>
+  <g class="places" font-size="23.2"><text x="342.7" y="755.3">Bomb B</text><text x="414.5" y="548.4">Meio</text><text x="601.6" y="563.8">Garagem do meio</text><text x="601.3" y="465.6">Outside A</text><text x="543.6" y="751.3">Saguão B</text><text x="481.3" y="337.1">Garagem</text><text x="732.0" y="547.3">TYard</text><text x="443.6" y="731.1">Garagem da B</text><text x="715.3" y="715.3">Fora B</text><text x="328.5" y="457.3">Rua</text><text x="583.3" y="358.0">Long A</text><text x="511.1" y="829.1">Tóxico</text><text x="379.8" y="651.8">Xadrez</text><text x="270.7" y="568.2">Liga/Janela</text><text x="414.9" y="343.8">Empilhadeira</text><text x="566.5" y="645.5">Useless</text><text x="510.7" y="468.0">Pézinho Lona</text><text x="369.1" y="356.0">Metal</text><text x="508.4" y="460.4">Lona</text><text x="295.1" y="818.0">Trincheira</text><text x="366.5" y="600.7">Areia</text><text x="294.5" y="378.4">Esquina</text><text x="309.5" y="713.1">Simple</text><text x="717.1" y="468.7">Caminhão</text><text x="460.2" y="476.0">Cubby</text><text x="341.6" y="362.0">Toxic</text><text x="410.4" y="610.0">Mid Roof</text><text x="456.9" y="640.9">Duto</text><text x="346.0" y="397.6">Escada</text><text x="581.6" y="526.7">Vermelho</text><text x="467.5" y="475.3">Mid</text><text x="293.3" y="656.5">Back Hall</text></g>
+  <circle class="land land-smoke" cx="300.1" cy="601.0" r="26.4"/>
+  <path class="traj traj-smoke" d="M815.6,573.1 L804.7,573.6 L794.0,574.0 L783.3,574.5 L772.4,575.1 L761.6,575.6 L750.9,576.2 L740.0,576.7 L729.3,577.3 L718.5,577.8 L707.6,578.4 L696.9,578.9 L686.2,579.5 L675.3,580.0 L664.5,580.5 L653.8,581.1 L642.9,581.5 L632.2,582.0 L621.5,582.5 L610.5,583.1 L599.8,583.6 L588.9,584.2 L578.2,584.7 L567.5,585.3 L556.5,585.8 L545.8,586.4 L535.1,586.9 L524.2,587.5 L513.5,588.0 L502.7,588.5 L491.8,589.1 L481.1,589.5 L470.4,590.0 L459.5,590.5 L448.7,591.1 L438.0,591.6 L427.1,592.2 L416.4,592.7 L405.6,593.3 L394.7,593.8 L384.0,594.4 L373.3,594.9 L362.4,595.5 L351.6,596.0 L340.9,596.4 L330.0,596.9 L319.3,597.5 L308.5,598.0 L297.6,598.5 L289.8,598.9 L285.1,599.3 L280.2,599.5 L275.3,599.6 L270.4,600.0 L265.6,600.2 L260.7,600.4 L262.9,600.5 L265.1,600.5 L267.3,600.7 L269.5,600.9 L271.6,600.9 L273.8,601.1 L276.0,601.1 L278.2,601.3 L280.4,601.5 L282.5,601.5 L284.7,601.6 L286.9,601.6 L288.7,601.8 L289.6,601.8 L290.7,601.8 L291.6,602.0 L292.7,602.0 L293.6,602.0 L294.5,602.0 L295.6,602.2 L296.5,602.2 L297.6,602.2 L298.4,602.2 L298.9,602.4 L299.3,602.4 L299.6,602.4 L300.2,602.4 L300.5,602.4 L300.7,602.4 L300.9,602.4 L300.9,602.4"/>
+  <line class="aim" x1="814.6" y1="573.2" x2="780.6" y2="574.8"/>
+  <circle class="spot side-T" cx="814.6" cy="573.2" r="7"/>
+</svg>
+  <div class="card-body">
+    <div class="card-badges"><span class="badge type-smoke">Smoke</span><span class="badge side-T">TR</span><span class="badge">jump throw</span><span class="badge video">▶ vídeo</span><span class="badge">6 variações</span></div>
+    <h3>Smoke Liga/Janela (de Base TR)</h3>
+    <p class="muted">26 usos · 6 times · round ganho 58%</p>
+  </div>
+</a><a class="card" href="/pt/cache/molotov-b-site-from-sun-room-t/" data-id="molotov-b-site-from-sun-room-t"
+   data-type="molotov" data-side="T" data-area="BombsiteB" data-map="cache"
+   data-teams="team-liquid wildcard" data-players="fr3nd jorko naf-fly nemanha"
+   data-count="6" data-eff="0.0">
+  <svg class="radar" viewBox="243.1 617.9 397.3 397.3" role="img" aria-label="Trajetória: Molotov Bomb B (de Tóxico)">
+  <image href="/static/radars/cache.webp" x="0" y="0" width="1024" height="1024"/>
+  <g class="places" font-size="13.2"><text x="342.7" y="755.3">Bomb B</text><text x="543.6" y="751.3">Saguão B</text><text x="443.6" y="731.1">Garagem da B</text><text x="511.1" y="829.1">Tóxico</text><text x="295.1" y="818.0">Trincheira</text><text x="309.5" y="713.1">Simple</text></g>
+  <circle class="land land-molotov" cx="313.1" cy="818.4" r="21.8"/>
+  <path class="traj traj-molotov" d="M570.4,814.7 L562.2,814.9 L554.2,815.1 L546.2,815.1 L538.2,815.3 L530.2,815.3 L522.2,815.5 L514.0,815.5 L506.0,815.6 L498.0,815.6 L490.0,815.8 L482.0,815.8 L473.8,816.0 L465.8,816.0 L457.8,816.2 L449.8,816.4 L441.8,816.4 L433.6,816.5 L425.6,816.5 L417.6,816.7 L409.6,816.7 L401.6,816.9 L393.5,816.9 L385.5,817.1 L377.5,817.1 L369.5,817.3 L361.5,817.5 L353.3,817.5 L345.3,817.6 L337.3,817.6 L329.3,817.8 L321.3,817.8 L313.1,818.0"/>
+  <line class="aim" x1="570.2" y1="814.8" x2="536.2" y2="815.3"/>
+  <circle class="spot side-T" cx="570.2" cy="814.8" r="7"/>
+</svg>
+  <div class="card-body">
+    <div class="card-badges"><span class="badge type-molotov">Molotov</span><span class="badge side-T">TR</span><span class="badge">jump throw</span><span class="badge">2 variações</span></div>
+    <h3>Molotov Bomb B (de Tóxico)</h3>
+    <p class="muted">6 usos · 2 times · round ganho 100%</p>
+  </div>
+</a><a class="card" href="/pt/cache/molotov-mid-from-outside-a-t/" data-id="molotov-mid-from-outside-a-t"
+   data-type="molotov" data-side="T" data-area="Mid" data-map="cache"
+   data-teams="chinggis-warriors eternal-fire fut heroic imperial-esports mouz parivision team-liquid vitality wildcard" data-players="brollan chelo chr1zn cool4st cxzi dem0n hext hobbit kvem malbsmd mezii mistem noway pr regali ropz spinx torzsi vini xertion xfl0ud xielo"
+   data-count="38" data-eff="0.0">
+  <svg class="radar" viewBox="234.5 272.8 459.5 459.5" role="img" aria-label="Trajetória: Molotov Meio (de Outside A)">
+  <image href="/static/radars/cache.webp" x="0" y="0" width="1024" height="1024"/>
+  <g class="places" font-size="15.3"><text x="414.5" y="548.4">Meio</text><text x="601.6" y="563.8">Garagem do meio</text><text x="601.3" y="465.6">Outside A</text><text x="481.3" y="337.1">Garagem</text><text x="328.5" y="457.3">Rua</text><text x="583.3" y="358.0">Long A</text><text x="379.8" y="651.8">Xadrez</text><text x="414.9" y="343.8">Empilhadeira</text><text x="566.5" y="645.5">Useless</text><text x="510.7" y="468.0">Pézinho Lona</text><text x="369.1" y="356.0">Metal</text><text x="508.4" y="460.4">Lona</text><text x="366.5" y="600.7">Areia</text><text x="294.5" y="378.4">Esquina</text><text x="460.2" y="476.0">Cubby</text><text x="341.6" y="362.0">Toxic</text><text x="410.4" y="610.0">Mid Roof</text><text x="456.9" y="640.9">Duto</text><text x="346.0" y="397.6">Escada</text><text x="581.6" y="526.7">Vermelho</text><text x="467.5" y="475.3">Mid</text><text x="293.3" y="656.5">Back Hall</text></g>
+  <circle class="land land-molotov" cx="319.7" cy="515.2" r="21.8"/>
+  <path class="traj traj-molotov" d="M623.8,489.8 L612.7,490.7 L601.6,491.5 L590.5,492.4 L579.5,493.3 L568.4,494.0 L557.3,494.9 L546.2,495.6 L534.9,496.5 L523.8,497.3 L512.7,498.2 L501.6,498.9 L490.5,499.8 L479.5,500.5 L468.4,501.5 L457.3,502.4 L446.2,503.1 L435.1,504.0 L424.0,504.7 L412.9,505.6 L401.8,506.4 L390.5,507.3 L379.5,508.0 L368.4,508.9 L357.3,509.6 L346.2,510.5 L335.1,511.5 L324.0,512.2 L312.9,513.1 L304.5,513.8 L309.5,514.2 L314.5,514.5 L319.5,514.9"/>
+  <line class="aim" x1="624.1" y1="489.9" x2="590.2" y2="492.4"/>
+  <circle class="spot side-T" cx="624.1" cy="489.9" r="7"/>
+</svg>
+  <div class="card-body">
+    <div class="card-badges"><span class="badge type-molotov">Molotov</span><span class="badge side-T">TR</span><span class="badge">jump throw</span><span class="badge">3 variações</span></div>
+    <h3>Molotov Meio (de Outside A)</h3>
+    <p class="muted">38 usos · 10 times · round ganho 55%</p>
+  </div>
+</a><a class="card" href="/pt/cache/flash-bmain-from-bhalls-t/" data-id="flash-bmain-from-bhalls-t"
+   data-type="flash" data-side="T" data-area="BMain" data-map="cache"
+   data-teams="fut m80 parivision wildcard" data-players="21zweih dziugss jba reck"
+   data-count="7" data-eff="0.43">
+  <svg class="radar" viewBox="399.3 572.5 294.5 294.5" role="img" aria-label="Trajetória: Flash Garagem da B (de Saguão B)">
+  <image href="/static/radars/cache.webp" x="0" y="0" width="1024" height="1024"/>
+  <g class="places" font-size="9.8"><text x="543.6" y="751.3">Saguão B</text><text x="443.6" y="731.1">Garagem da B</text><text x="511.1" y="829.1">Tóxico</text><text x="566.5" y="645.5">Useless</text><text x="456.9" y="640.9">Duto</text></g>
+  <circle class="land land-flash" cx="469.4" cy="738.0" r="9.1"/>
+  <path class="traj traj-flash" d="M623.8,701.5 L617.1,702.9 L610.4,704.5 L603.8,706.2 L597.1,707.6 L590.4,709.3 L583.6,710.9 L577.1,712.5 L570.4,714.0 L563.6,715.6 L556.9,717.3 L550.2,718.9 L543.6,720.4 L536.9,722.0 L530.2,723.6 L523.5,725.1 L516.9,726.7 L510.2,728.4 L503.5,730.0 L496.7,731.5 L490.2,733.1 L483.5,734.7 L479.6,735.6 L476.5,736.4 L473.6,737.1 L470.5,737.8 L469.3,738.2"/>
+  <line class="aim" x1="623.8" y1="701.4" x2="590.7" y2="709.2"/>
+  <circle class="spot side-T" cx="623.8" cy="701.4" r="7"/>
+</svg>
+  <div class="card-body">
+    <div class="card-badges"><span class="badge type-flash">Flash</span><span class="badge side-T">TR</span><span class="badge">2 variações</span></div>
+    <h3>Flash Garagem da B (de Saguão B)</h3>
+<p class="eff">cega 0,4 inimigo(s) por 1,7s em média</p>
+    <p class="muted">7 usos · 4 times · round ganho 43%</p>
+  </div>
+</a><a class="card" href="/pt/cache/smoke-b-site-from-outside-a-t/" data-id="smoke-b-site-from-outside-a-t"
+   data-type="smoke" data-side="T" data-area="BombsiteB" data-map="cache"
+   data-teams="imperial-esports mouz wildcard" data-players="hext noway pr"
+   data-count="5" data-eff="-1">
+  <svg class="radar" viewBox="171.1 379.3 462.9 462.9" role="img" aria-label="Trajetória: Smoke Bomb B (de Outside A)">
+  <image href="/static/radars/cache.webp" x="0" y="0" width="1024" height="1024"/>
+  <g class="places" font-size="15.4"><text x="342.7" y="755.3">Bomb B</text><text x="414.5" y="548.4">Meio</text><text x="543.6" y="751.3">Saguão B</text><text x="443.6" y="731.1">Garagem da B</text><text x="328.5" y="457.3">Rua</text><text x="379.8" y="651.8">Xadrez</text><text x="270.7" y="568.2">Liga/Janela</text><text x="566.5" y="645.5">Useless</text><text x="510.7" y="468.0">Pézinho Lona</text><text x="260.2" y="698.0">Heaven</text><text x="508.4" y="460.4">Lona</text><text x="366.5" y="600.7">Areia</text><text x="309.5" y="713.1">Simple</text><text x="250.2" y="646.0">Inferno</text><text x="460.2" y="476.0">Cubby</text><text x="410.4" y="610.0">Mid Roof</text><text x="456.9" y="640.9">Duto</text><text x="581.6" y="526.7">Vermelho</text><text x="467.5" y="475.3">Mid</text><text x="293.3" y="656.5">Back Hall</text></g>
+  <circle class="land land-smoke" cx="256.0" cy="765.1" r="26.4"/>
+  <path class="traj traj-smoke" d="M551.3,449.3 L547.8,453.1 L544.4,457.1 L540.7,460.9 L537.3,464.7 L533.8,468.5 L530.4,472.5 L526.9,476.4 L523.5,480.2 L519.8,484.0 L516.4,488.0 L512.9,491.8 L509.5,495.6 L506.0,499.5 L502.5,503.5 L498.9,507.3 L495.5,511.1 L492.0,515.1 L488.5,518.9 L485.1,522.7 L481.5,526.5 L478.0,530.5 L474.5,534.4 L471.1,538.2 L467.6,542.0 L464.2,546.0 L460.5,549.8 L457.1,553.6 L453.6,557.5 L450.2,561.5 L446.7,565.3 L443.3,569.1 L439.6,572.9 L436.2,576.9 L432.7,580.7 L429.3,584.5 L425.8,588.4 L422.4,592.4 L418.7,596.2 L415.3,600.0 L411.8,603.8 L408.4,607.8 L404.9,611.6 L401.3,615.5 L397.8,619.3 L394.4,623.3 L390.9,627.1 L387.5,630.9 L384.0,634.7 L380.4,638.7 L376.9,642.5 L373.5,646.4 L370.0,650.2 L366.5,654.2 L363.1,658.0 L359.5,661.8 L356.0,665.8 L352.5,669.6 L349.1,673.5 L345.6,677.3 L342.2,681.3 L338.5,685.1 L335.1,688.9 L331.6,692.7 L328.2,696.7 L324.7,700.5 L321.1,704.4 L317.6,708.2 L314.2,712.2 L310.7,716.0 L307.3,719.8 L303.8,723.6 L300.2,727.6 L296.7,731.5 L293.3,735.3 L289.8,739.1 L286.4,743.1 L282.9,746.9 L279.3,750.7 L276.4,754.0 L275.5,755.1 L274.4,756.2 L273.5,757.3 L272.4,758.4 L271.5,759.5 L270.5,760.5 L269.5,761.6 L268.5,762.7 L267.5,763.8 L266.5,764.9 L265.6,766.0 L264.5,767.1 L263.6,768.2 L262.5,769.3 L261.6,770.4 L260.5,771.5 L259.8,772.2 L259.3,771.8 L258.9,771.3 L258.4,770.7 L258.0,770.4 L257.5,769.8 L257.1,769.3 L256.7,768.7 L256.2,768.4 L256.0,768.2 L255.8,767.8 L255.6,767.6 L255.5,767.5 L255.3,767.3 L255.1,767.1 L254.9,766.7 L254.5,766.5 L254.4,766.4 L254.2,766.2 L254.2,766.0 L254.0,766.0 L254.0,765.8 L253.8,765.8 L253.8,765.6 L253.8,765.6 L253.8,765.6"/>
+  <line class="aim" x1="551.3" y1="449.3" x2="528.6" y2="474.6"/>
+  <circle class="spot side-T" cx="551.3" cy="449.3" r="7"/>
+</svg>
+  <div class="card-body">
+    <div class="card-badges"><span class="badge type-smoke">Smoke</span><span class="badge side-T">TR</span><span class="badge">jump throw</span></div>
+    <h3>Smoke Bomb B (de Outside A)</h3>
+    <p class="muted">5 usos · 3 times · round ganho 80%</p>
+  </div>
+</a><a class="card" href="/pt/cache/smoke-b-site-from-bmain-t/" data-id="smoke-b-site-from-bmain-t"
+   data-type="smoke" data-side="T" data-area="BombsiteB" data-map="cache"
+   data-teams="chinggis-warriors eternal-fire fut parivision spirit team-liquid vitality wildcard" data-players="dziugss hext hobbit jorko magixx mezii mistem reck sk0r xfl0ud"
+   data-count="12" data-eff="-1">
+  <svg class="radar" viewBox="211.6 575.0 285.2 285.2" role="img" aria-label="Trajetória: Smoke Bomb B (de Garagem da B)">
+  <image href="/static/radars/cache.webp" x="0" y="0" width="1024" height="1024"/>
+  <g class="places" font-size="9.5"><text x="342.7" y="755.3">Bomb B</text><text x="443.6" y="731.1">Garagem da B</text><text x="379.8" y="651.8">Xadrez</text><text x="260.2" y="698.0">Heaven</text><text x="295.1" y="818.0">Trincheira</text><text x="309.5" y="713.1">Simple</text><text x="250.2" y="646.0">Inferno</text><text x="410.4" y="610.0">Mid Roof</text><text x="456.9" y="640.9">Duto</text><text x="293.3" y="656.5">Back Hall</text></g>
+  <circle class="land land-smoke" cx="282.6" cy="757.8" r="26.4"/>
+  <path class="traj traj-smoke" d="M425.8,735.6 L418.4,728.0 L410.9,720.4 L403.5,712.7 L396.0,705.1 L388.5,697.5 L381.1,689.8 L373.6,682.2 L366.2,674.5 L362.7,677.5 L359.5,680.9 L356.0,684.4 L352.7,687.8 L349.3,691.3 L346.0,694.7 L342.7,698.0 L339.3,701.5 L336.0,704.9 L332.5,708.4 L329.3,711.8 L326.0,715.3 L322.5,718.7 L319.3,722.2 L315.8,725.6 L312.5,728.9 L309.3,732.4 L307.3,734.4 L305.8,735.8 L304.4,737.5 L302.7,738.9 L301.3,740.5 L299.8,742.0 L298.4,743.6 L296.7,745.1 L295.3,746.7 L293.8,748.2 L292.4,749.8 L290.7,751.3 L289.3,752.9 L287.8,754.4 L286.9,755.5 L286.2,756.0 L285.5,756.7 L284.7,757.5 L284.2,758.2 L283.5,758.9 L282.7,759.5 L282.5,759.8 L282.2,760.2 L281.8,760.4 L281.8,760.5 L281.6,760.7 L281.6,760.7"/>
+  <line class="aim" x1="426.9" y1="735.6" x2="402.9" y2="711.5"/>
+  <circle class="spot side-T" cx="426.9" cy="735.6" r="7"/>
+</svg>
+  <div class="card-body">
+    <div class="card-badges"><span class="badge type-smoke">Smoke</span><span class="badge side-T">TR</span><span class="badge video">▶ vídeo</span><span class="badge">4 variações</span></div>
+    <h3>Smoke Bomb B (de Garagem da B)</h3>
+    <p class="muted">12 usos · 8 times · round ganho 83%</p>
+  </div>
+</a><a class="card" href="/pt/cache/flash-checkers-from-sun-room-t/" data-id="flash-checkers-from-sun-room-t"
+   data-type="flash" data-side="T" data-area="Checkers" data-map="cache"
+   data-teams="spirit wildcard" data-players="fr3nd nemanha sh1ro"
+   data-count="3" data-eff="0.33">
+  <svg class="radar" viewBox="291.2 567.1 327.5 327.5" role="img" aria-label="Trajetória: Flash Xadrez (de Tóxico)">
+  <image href="/static/radars/cache.webp" x="0" y="0" width="1024" height="1024"/>
+  <g class="places" font-size="10.9"><text x="342.7" y="755.3">Bomb B</text><text x="543.6" y="751.3">Saguão B</text><text x="443.6" y="731.1">Garagem da B</text><text x="511.1" y="829.1">Tóxico</text><text x="379.8" y="651.8">Xadrez</text><text x="566.5" y="645.5">Useless</text><text x="410.4" y="610.0">Mid Roof</text><text x="456.9" y="640.9">Duto</text></g>
+  <circle class="land land-flash" cx="404.9" cy="643.8" r="9.1"/>
+  <path class="traj traj-flash" d="M509.5,824.0 L504.5,815.5 L499.6,806.9 L494.5,798.5 L489.6,790.0 L484.7,781.5 L479.6,773.1 L474.7,764.5 L469.8,756.0 L464.9,747.5 L459.8,739.1 L454.9,730.5 L450.0,722.0 L445.1,713.6 L440.0,705.1 L435.1,696.5 L430.2,688.0 L425.3,679.6 L420.2,671.1 L415.5,662.9 L413.3,659.1 L410.9,655.3 L408.7,651.5 L406.5,647.6 L404.4,643.6 L402.0,639.8 L400.4,637.1"/>
+  <line class="aim" x1="507.8" y1="824.5" x2="491.1" y2="795.0"/>
+  <circle class="spot side-T" cx="507.8" cy="824.5" r="7"/>
+</svg>
+  <div class="card-body">
+    <div class="card-badges"><span class="badge type-flash">Flash</span><span class="badge side-T">TR</span></div>
+    <h3>Flash Xadrez (de Tóxico)</h3>
+<p class="eff">cega 0,3 inimigo(s) por 0,5s em média</p>
+    <p class="muted">3 usos · 2 times · round ganho 67%</p>
+  </div>
+</a><a class="card" href="/pt/cache/he-checkers-from-sun-room-t/" data-id="he-checkers-from-sun-room-t"
+   data-type="he" data-side="T" data-area="Checkers" data-map="cache"
+   data-teams="chinggis-warriors vitality wildcard" data-players="nemanha ropz sk0r"
+   data-count="3" data-eff="0.0">
+  <svg class="radar" viewBox="293.6 574.9 318.7 318.7" role="img" aria-label="Trajetória: HE Xadrez (de Tóxico)">
+  <image href="/static/radars/cache.webp" x="0" y="0" width="1024" height="1024"/>
+  <g class="places" font-size="10.6"><text x="342.7" y="755.3">Bomb B</text><text x="543.6" y="751.3">Saguão B</text><text x="443.6" y="731.1">Garagem da B</text><text x="511.1" y="829.1">Tóxico</text><text x="379.8" y="651.8">Xadrez</text><text x="566.5" y="645.5">Useless</text><text x="410.4" y="610.0">Mid Roof</text><text x="456.9" y="640.9">Duto</text></g>
+  <circle class="land land-he" cx="404.4" cy="645.5" r="12.7"/>
+  <path class="traj traj-he" d="M501.5,823.6 L496.9,814.9 L492.4,806.2 L487.8,797.5 L483.5,788.7 L478.9,780.0 L474.4,771.3 L470.0,762.5 L465.5,753.8 L460.9,745.1 L456.4,736.4 L452.0,727.8 L447.5,719.1 L442.9,710.4 L438.5,701.6 L434.0,692.9 L429.5,684.2 L424.9,675.5 L420.5,666.7 L416.0,658.0 L413.1,652.4 L411.1,648.4 L409.1,644.9 L408.2,646.5 L407.3,648.4 L406.4,650.2 L405.6,651.5"/>
+  <line class="aim" x1="499.6" y1="823.6" x2="484.3" y2="793.3"/>
+  <circle class="spot side-T" cx="499.6" cy="823.6" r="7"/>
+</svg>
+  <div class="card-body">
+    <div class="card-badges"><span class="badge type-he">HE</span><span class="badge side-T">TR</span></div>
+    <h3>HE Xadrez (de Tóxico)</h3>
+    <p class="muted">3 usos · 3 times · round ganho 67%</p>
+  </div>
+</a></div>
+</section>
+<script>
+(function () { // back button: always to the previous page (home if there is none); placed right under the breadcrumbs
+  var b = document.getElementById("backBtn"); if (!b) return;
+  var c = document.querySelector("main.content .crumbs"); if (c) c.insertAdjacentElement("afterend", b);
+  b.addEventListener("click", function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } });
+})();
+</script>
+  </main>
+</div>
+<footer class="foot">
+  <div class="foot-in">
+<nav class="foot-social" aria-label="Siga @pronadescs"><span class="muted">Siga @pronadescs</span>
+<a class="soc soc-youtube" href="https://www.youtube.com/@pronadescs" target="_blank" rel="noopener me" title="YouTube @pronadescs" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a><a class="soc soc-instagram" href="https://www.instagram.com/pronades.cs" target="_blank" rel="noopener me" title="Instagram @pronades.cs" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg></a><a class="soc soc-tiktok" href="https://www.tiktok.com/@pronadescs" target="_blank" rel="noopener me" title="TikTok @pronadescs" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.4a3 3 0 1 1-2.6-3V9a6.4 6.4 0 1 0 6 6.4V8.6a8 8 0 0 0 4.4 1.4V6.6a4.6 4.6 0 0 1-4.4-4.6z"/></svg></a>    </nav>    <p>Dados extraídos das demos oficiais das partidas. Demos: <a href="https://www.hltv.org/" rel="noopener" target="_blank">HLTV.org</a>.</p>
+    <p>Projeto de fãs, gratuito. Não afiliado à Valve, HLTV, aos times ou aos organizadores dos torneios. Counter-Strike é marca da Valve Corporation.</p>
+    <p><a href="/pt/sobre/">Sobre e créditos</a> · atualizado em 2026-11-28</p>
+  </div>
+</footer>
+<div class="promo" id="promo" hidden data-start="2026-11-22T00:00:00-03:00" data-end="2026-12-13T23:59:59-03:00">
+  <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoT">
+    <button type="button" class="promo-x" data-promo-close aria-label="Fechar">✕</button>
+    <div class="promo-out">
+      <h2 id="promoT">🏆 Premium grátis no PGL Major Singapore 2026!</h2>
+      <p>Durante o PGL Major Singapore, quem entrar na sua conta no Pronades ganha o <b>Premium liberado</b>. Isso inclui as jogadas dos times com replay 2D, execuções completas, táticas, Meta Grenades, plano de treino e Comparar minha demo.</p>
+      <p>É só fazer login com <b>Steam, FACEIT ou Google</b>. Já está valendo, até <b>13/12</b>, o dia da grande final.</p>
+      <div class="promo-btns"><a class="btn cta" href="/pt/conta/?next=/pt/cache/jogadas/wildcard-b/">Fazer Login e ativar o Premium</a>
+        <button type="button" class="btn" data-promo-close>Agora não</button></div>
+    </div>
+    <div class="promo-in" hidden>
+      <h2>🏆 Seu Premium está liberado!</h2>
+      <p>Durante o PGL Major Singapore 2026 você tem acesso a toda a Área Premium até <b>13/12</b>. Bom Major! 🔥</p>
+      <div class="promo-btns"><a class="btn cta" href="/pt/premium/">♛ Ver Área Premium</a>
+        <button type="button" class="btn" data-promo-close>Fechar</button></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById("promo"), KEY = "promo:major-sg-2026", now = Date.now();
+  if (!box || now < Date.parse(box.dataset.start) || now > Date.parse(box.dataset.end)) return;
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  if (/\/(conta|account)\//.test(location.pathname)) return;   // not over the sign-in page itself
+  var shown = false;
+  function close() { box.hidden = true; document.body.classList.remove("promo-open"); try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
+  document.addEventListener("pn:me", function (e) {
+    if (shown) return; shown = true;
+    var signed = !!e.detail;
+    box.querySelector(".promo-out").hidden = signed;
+    box.querySelector(".promo-in").hidden = !signed;
+    setTimeout(function () { box.hidden = false; document.body.classList.add("promo-open"); }, 600);
+  });
+  box.addEventListener("click", function (e) {
+    if (e.target === box || e.target.closest("[data-promo-close]")) close();
+    else if (e.target.closest("a")) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
+})();
+</script>
+<script src="/static/app.js?v=7dbafbbb28" defer></script>
+<script src="/static/accounts.js?v=f84db4c60f" defer></script>
+<script src="/static/video.js?v=58a69c88b1" defer></script>
+<script src="/static/react.js?v=ba1c25c1ad" defer></script>
+<script src="/static/jogada.js?v=5dfa8a6f81" defer></script><script>
+/* "show 10 more": reveals the next 10 hidden [data-more-item] siblings of the button; hides itself when none are left.
+   The page's own entry (e.g. this player in the menu) is never hidden */
+document.querySelectorAll("[data-more-item][aria-current]").forEach(function (a) { a.hidden = false; });
+/* "show less" (user's ask 2026-11-24): folds the list back to the first 10 */
+document.addEventListener("click", function (ev) {
+  var b = ev.target.closest("[data-show-more]"), l = ev.target.closest("[data-show-less]");
+  if (!b && !l) return;
+  var box = (b || l).parentNode, more = box.querySelector(":scope > [data-show-more]"), less = box.querySelector(":scope > [data-show-less]");
+  if (b) {
+    var left = box.querySelectorAll(":scope > [data-more-item][hidden]");
+    for (var i = 0; i < left.length && i < 10; i++) left[i].hidden = false;
+    if (left.length <= 10) b.hidden = true;
+    if (less) less.hidden = false;
+  } else {
+    box.querySelectorAll(":scope > [data-more-item]:not([aria-current])").forEach(function (a) { a.hidden = true; });
+    l.hidden = true;
+    if (more) more.hidden = false;
+  }
+});
+</script>
+</body>
+</html>

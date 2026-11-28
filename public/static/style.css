@@ -1113,6 +1113,7 @@ thead th[aria-sort="ascending"]::after { content: " ▲"; }
 .fc-cmp { display: inline-flex; gap: 8px; align-items: center; margin: 4px 0 10px; font-weight: 700; } .fc-cmp select { padding: 6px 8px; border-radius: 8px; background: var(--panel2); color: inherit; border: 1px solid var(--line); }
 /* compare with a chosen pro */
 .pro-picks { line-height: 2; }
+.fc-n { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 4px 0 14px; } .fc-n .pro-pick { min-width: 44px; } .fc-n .pro-pick:disabled { opacity: .6; cursor: wait; }
 .pro-pick { padding: 2px 9px; margin: 0 2px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel2); color: inherit; cursor: pointer; font: inherit; font-size: 13px; }
 .pro-pick:hover { border-color: var(--accent); }
 .pro-pick.on { background: var(--accent); border-color: var(--accent); color: #111; font-weight: 700; }

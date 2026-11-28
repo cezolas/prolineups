@@ -9,7 +9,7 @@
 //   /auth/steam/callback    -> optional secret STEAM_API_KEY: the Steam name and avatar (GetPlayerSummaries)
 //   /api/steam              -> GET: the user's CS2 lifetime stats from Steam (GetUserStatsForGame, cached 30 min)
 //   /auth/faceit/callback   -> exchange the code, read the FACEIT profile, set the session
-//   /api/faceit             -> GET: the user's FACEIT profile, lifetime + per-map stats and last matches (Data API, cached 10 min)
+//   /api/faceit?n=10|20|30|40 -> GET: the user's FACEIT profile, lifetime + per-map stats and the last n matches (Data API, cached 10 min)
 //   /api/react?k=<key>      -> GET: likes of one grenade/tactic, whether this visitor liked it, whether the admin removed it
 //   /api/like               -> POST {k}: toggle this visitor's like (signed-in user, or an anonymous hash of the IP)
 //   /api/report             -> POST {k, url, reason, note, lang}: "this is broken" report (max 5 per visitor per day)
@@ -285,14 +285,20 @@ async function steamCallback(req, env, url) {
   return new Response(null, { status: 302, headers: h });
 }
 
-async function faceitData(env, fid) {
+const FACEIT_N = [10, 20, 30, 40];   // how many last matches the page can ask for (?n=)
+async function faceitData(env, fid, n = 10) {
   const cacheKey = `fcache:${fid}`;
   const cached = await env.USERS.get(cacheKey, "json");
-  if (cached && cached.at > Date.now() - 10 * 60 * 1000) return cached.data;
+  const cn = cached && cached.data ? cached.data.n || (cached.data.matches || []).length : 0;
+  if (cached && cached.at > Date.now() - 10 * 60 * 1000 && cn >= n)
+    return { ...cached.data, n, matches: (cached.data.matches || []).slice(0, n) };
+  // match stats never change: reuse the ones already cached, so asking for 40 doesn't refetch them all
+  const known = new Map(((cached && cached.data && cached.data.matches) || []).filter((m) => m.map && (!m.x || m.x.fl != null)).map((m) => [m.id, m]));   // (older cache entries lack the flash count)
+  let budget = 45;   // Workers allow 50 subrequests per request: stop retrying before that
   // FACEIT refuses bursts (429): retry a couple of times, and fetch the match stats a few at a time
   const api = async (p) => {
-    for (let i = 0; i < 3; i++) {
-      let r = null, err = null;
+    for (let i = 0; i < 3 && budget > 0; i++) {
+      let r = null, err = null; budget--;
       try {
         r = await fetch(`https://open.faceit.com/data/v4${p}`, { headers: { authorization: `Bearer ${env.FACEIT_API_KEY}`,
           accept: "application/json", "user-agent": "Pronades/1.0 (+https://pronades.com.br)" } });
@@ -306,16 +312,18 @@ async function faceitData(env, fid) {
     }
     return null;
   };
-  const [player, stats, hist] = await Promise.all([api(`/players/${fid}`), api(`/players/${fid}/stats/cs2`), api(`/players/${fid}/history?game=cs2&limit=10`)]);
+  const [player, stats, hist] = await Promise.all([api(`/players/${fid}`), api(`/players/${fid}/stats/cs2`), api(`/players/${fid}/history?game=cs2&limit=${n}`)]);
   if (!player) return null;   // FACEIT didn't answer: don't cache an empty profile, let the page show an error and retry
   const items = (hist && hist.items) || [];
   const statsOf = new Array(items.length).fill(null);
-  for (let i = 0; i < items.length; i += 3) {
-    const part = await Promise.all(items.slice(i, i + 3).map((m) => api(`/matches/${m.match_id}/stats`)));
-    part.forEach((x, j) => { statsOf[i + j] = x; });
+  const need = items.map((m, i) => i).filter((i) => !known.has(items[i].match_id));
+  for (let i = 0; i < need.length; i += 3) {
+    const part = await Promise.all(need.slice(i, i + 3).map((k) => api(`/matches/${items[k].match_id}/stats`)));
+    part.forEach((x, j) => { statsOf[need[i + j]] = x; });
   }
   let incomplete = false;
   const matches = items.map((m, idx) => {
+    if (known.has(m.match_id)) return known.get(m.match_id);
     const st = statsOf[idx];
     const round = st && st.rounds && st.rounds[0];
     if (!round) {  // no stats (yet): still show win / loss and the score from the match history
@@ -337,7 +345,7 @@ async function faceitData(env, fid) {
              x: mine && mine["Entry Count"] != null ? {   // extended stats: the "Nota Pronades" on the page
                fk: +mine["First Kills"] || 0, ec: +mine["Entry Count"] || 0, ew: +mine["Entry Wins"] || 0,
                c1: +mine["1v1Wins"] || 0, c2: +mine["1v2Wins"] || 0, sk: +mine["Sniper Kills"] || 0,
-               uc: +mine["Utility Count"] || 0, ef: +mine["Enemies Flashed"] || 0,
+               uc: +mine["Utility Count"] || 0, fl: +mine["Flash Count"] || 0, ef: +mine["Enemies Flashed"] || 0,
                mk: (+mine["Double Kills"] || 0) + (+mine["Triple Kills"] || 0) + (+mine["Quadro Kills"] || 0) + (+mine["Penta Kills"] || 0) } : null };
   });
   const life = (stats && stats.lifetime) || {};
@@ -350,7 +358,7 @@ async function faceitData(env, fid) {
     maps: ((stats && stats.segments) || []).filter((s) => s.type === "Map" && s.mode === "5v5").map((s) => ({
       map: s.label, matches: +s.stats.Matches || 0, winrate: +s.stats["Win Rate %"] || null, kd: +s.stats["Average K/D Ratio"] || null,
       hs: +s.stats["Average Headshots %"] || null })).sort((a, b) => b.matches - a.matches),
-    matches,
+    matches, n,
   };
   const at = incomplete ? Date.now() - 8 * 60 * 1000 : Date.now();
   try { await env.USERS.put(cacheKey, JSON.stringify({ at, data }), { expirationTtl: 3600 }); }
@@ -578,7 +586,8 @@ async function api(req, env, url) {
     const u = await env.USERS.get(`user:${sub}`, "json");
     if (!u || !u.faceit) return json({ error: "faceit not linked", faceit_login: faceitReady(env) }, 404);
     if (!env.FACEIT_API_KEY) return json({ error: "not configured" }, 503);
-    const fd = await faceitData(env, u.faceit.id);
+    const n = FACEIT_N.includes(+url.searchParams.get("n")) ? +url.searchParams.get("n") : 10;
+    const fd = await faceitData(env, u.faceit.id, n);
     return fd ? json({ faceit: fd }) : json({ error: "faceit unavailable" }, 502);
   }
   const m = url.pathname.match(/^\/api\/data\/([a-z]+)$/);
