@@ -1279,3 +1279,29 @@ button.chip.more-btn { background: transparent; border-style: dashed; }
   background: var(--panel2); color: var(--muted); font-size: 16px; }
 .promo-x:hover { color: var(--text); }
 body.promo-open { overflow: hidden; }
+/* 2D demo player (demoplayer.js) */
+.dp { margin: 18px 0; }
+.dp-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.dp-score { font-size: 18px; } .dp-score .t b, .dp-score .t { color: var(--t); } .dp-score .ct b, .dp-score .ct { color: var(--ct); }
+.dp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px; }
+.dp-chk { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13px; }
+.dp-wrap { display: grid; grid-template-columns: minmax(0, 780px) minmax(220px, 320px); gap: 12px; }
+.dp-stage canvas { width: 100%; aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--line); background: #0b0d11; display: block; }
+.dp-side { display: flex; flex-direction: column; min-width: 0; }
+.dp-filters { display: flex; flex-wrap: wrap; gap: 10px; padding: 6px 2px; border-bottom: 1px solid var(--line); }
+.dp-feed { max-height: 740px; }
+.dp-feed li.dp-bomb { color: #ff8080; }
+.dp-timeline { position: relative; margin: 10px 0 0; }
+.dp-timeline input[type=range] { width: 100%; }
+.dp-marks { position: absolute; left: 8px; right: 8px; top: -6px; height: 10px; pointer-events: none; }
+.dp-mark { position: absolute; width: 3px; height: 10px; border-radius: 2px; transform: translateX(-1px); }
+.dp-m-kill { background: #e9ecf1; opacity: .75; } .dp-m-bomb { background: #ff4d4d; height: 12px; }
+.dp-ctrl { flex-wrap: wrap; }
+.dp-exp-btn { margin-left: auto; }
+.dp-export { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; background: var(--panel2); }
+.dp-export h3 { margin: 0 0 8px; font-size: 16px; }
+.dp-exp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px; }
+.dp-exp-bar { height: 8px; border-radius: 4px; background: var(--line); margin: 10px 0 4px; overflow: hidden; }
+.dp-exp-bar div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.cm-drop.over { outline: 2px dashed var(--accent); }
+@media (max-width: 760px) { .dp-wrap { grid-template-columns: 1fr; } .dp-feed { max-height: 260px; } .dp-exp-btn { margin-left: 0; } }

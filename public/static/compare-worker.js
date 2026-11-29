@@ -12,13 +12,28 @@ async function gunzip(buf) {
 }
 
 self.onmessage = async (e) => {
-  if (e.data.replay) {   // positions of the 10 players at these ticks (one round of the 2D review)
+  if (e.data.replay) {   // positions of the 10 players at these ticks (one round of the 2D review / demo player)
+    const base = ["X", "Y", "yaw", "team_num", "is_alive"];
+    const extra = (e.data.extra || []).filter((f) => !base.includes(f));   // e.g. ["health"] for the demo player
+    const read = (fields) => wasm_bindgen.parseTicks(BYTES, fields, new Int32Array(e.data.replay))
+      .map((x) => (x instanceof Map ? Object.fromEntries(x) : x))
+      .map((r) => { const o = { tick: r.tick, name: r.name, steamid: r.steamid, X: r.X, Y: r.Y, yaw: r.yaw, team_num: r.team_num, is_alive: r.is_alive };
+                    for (const f of extra) o[f] = r[f]; return o; });
     try {
-      const rows = wasm_bindgen.parseTicks(BYTES, ["X", "Y", "yaw", "team_num", "is_alive"], new Int32Array(e.data.replay))
-        .map((x) => (x instanceof Map ? Object.fromEntries(x) : x))
-        .map((r) => ({ tick: r.tick, name: r.name, X: r.X, Y: r.Y, yaw: r.yaw, team_num: r.team_num, is_alive: r.is_alive }));
+      let rows;
+      try { rows = read([...base, ...extra]); } catch (err) { if (!extra.length) throw err; rows = read(base); }   // an unknown extra field must not break the replay
       self.postMessage({ rid: e.data.rid, replay: rows });
     } catch (err) { self.postMessage({ rid: e.data.rid, replay: null, error: String(err && err.message || err) }); }
+    return;
+  }
+  if (e.data.teams) {   // clan names per side at a few ticks (one per half): {tick: {2: "FURIA", 3: "MOUZ"}}
+    try {
+      const rows = wasm_bindgen.parseTicks(BYTES, ["team_clan_name", "team_num"], new Int32Array(e.data.teams))
+        .map((x) => (x instanceof Map ? Object.fromEntries(x) : x));
+      const out = {};
+      for (const r of rows) if (r.team_clan_name) (out[r.tick] = out[r.tick] || {})[r.team_num] = r.team_clan_name;
+      self.postMessage({ rid: e.data.rid, teams: out });
+    } catch (err) { self.postMessage({ rid: e.data.rid, teams: {}, error: String(err && err.message || err) }); }
     return;
   }
   try {
