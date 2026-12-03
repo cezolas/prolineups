@@ -12,10 +12,14 @@
   const k = 1024 / (M.radar_size || 1024);
   const px = (x, y) => [(x - M.pos_x) / M.scale * k, (M.pos_y - y) / M.scale * k];
   const radar = new Image(); radar.src = `/static/radars/${root.dataset.map}.webp`;
+  const packs = {};
   let D = null, t = 0, playing = false, last = 0, view = [0, 0, 1024];
 
   async function load(id) {
-    D = await (await fetch(`/dados/usos/${id}.json`)).json();
+    // snippets are packed 10 per file, in the order of data-uses (export_site.write_use_snippets)
+    const k = Math.floor(uses.indexOf(id) / 10), f = `/dados/usos/${root.dataset.pack}-${k}.json`;
+    packs[f] = packs[f] || fetch(f).then(r => r.json());
+    D = (await packs[f])[id];
     // zoom on the area where things happen
     const pts = [];
     D.nades.filter(n => n.main).forEach(n => n.traj.forEach(([, x, y]) => pts.push(px(x, y))));
